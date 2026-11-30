@@ -1,0 +1,582 @@
+\chapter{Solucio proposada}
+
+\section{Visió general de la solució}
+
+La solució proposada consisteix en el desenvolupament d’una aplicació mobile per a la gestió interna d’un agrupament escolta. L’aplicació centralitza la informació i les operacions principals de l’agrupament, organitzades en quatre àmbits funcionals: la gestió de l’estructura organitzativa i dels membres, la gestió econòmica, la gestió de les activitats i la participacio, i la gestió de la documentació.
+
+A partir de l’anàlisi dels requisits, s’han definit 10 casos d’ús que descriuen les principals funcionalitats del sistema. Aquests casos s’han representat mitjançant un diagrama general de casos d’ús i s’han complementat amb diagrames de seqüència per als casos d’ús més representatius, amb la finalitat de concretar les interaccions entre els diferents elements de la solució.
+
+Els apartats següents detallen cadascun d'aquests elements: model conceptual (9.2), perfils
+d'usuari (9.3),casos d`ús principals (9.4), diagrames de seqüència (9.5) i
+valor aportat (9.6).
+
+\section{Model conceptual}
+
+Per representar les dades principals de l’aplicació i les relacions entre elles, s’ha elaborat un model conceptual mitjançant un diagrama de classes UML. Aquest model identifica les entitats del domini, els seus atributs, les associacions i les especialitzacions necessàries per representar la informació que gestionarà el sistema.
+
+El diagrama resultant constitueix una representació conceptual de les dades del sistema i serveix de base per al disseny posterior de l’estructura de dades de l’aplicació.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/conceptual.png}
+    \caption{Model conceptual de la solució proposada, amb les principals entitats i les seves relacions. Font: Elaboració pròpia.}
+    \label{fig:model_conceptual}
+\end{figure}
+
+El model conceptual s’estructura al voltant de les entitats principals que representen l’organització i el funcionament de l’agrupament. L’entitat \texttt{Curs} permet agrupar la informació corresponent a cada període, mentre que \texttt{UnitatOrganitzativa}, especialitzada en \texttt{Branca}, representa l’estructura organitzativa de l’agrupament. Els usuaris es relacionen amb les unitats mitjançant l’entitat \texttt{Rol}, que permet representar les responsabilitats assignades dins de l’organització.
+
+La gestió econòmica es representa mitjançant \texttt{Pressupost} i \texttt{AssignacioPressupostaria}, que permeten definir el pressupost global i distribuir-ne els imports entre les unitats organitzatives. D’altra banda, \texttt{MovimentEconomic} és una entitat general que es concreta en \texttt{Ingrés} i \texttt{Despesa}. Aquests moviments es relacionen amb les activitats a les quals corresponen, i les despeses poden tenir associat un \texttt{DocumentJustificatiu}.
+
+Pel que fa a les activitats, el model diferencia la unitat organitzativa que les organitza de les branques que hi participen. Els infants i joves es relacionen amb les activitats mitjançant \texttt{Participacio}, que incorpora l’estat d’assistència de cada participant. En canvi, els usuaris que participen en una activitat s’hi associen directament, sense utilitzar aquesta entitat intermèdia, ja que no requereixen el mateix control d’assistència.
+
+Aquesta estructura permet representar de manera diferenciada les responsabilitats organitzatives, la participació en les activitats i la gestió econòmica, mantenint les relacions necessàries entre les diferents parts del sistema.
+
+\section{Casos d'ús}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.73\textheight, keepaspectratio]{visuals/Casosdus.png}
+    \caption{Diagrama de casos d'ús del sistema. Font: Elaboració pròpia}
+    \label{fig:casos-us}
+\end{figure}
+
+El diagrama de casos d'ús proporciona una visió general de les funcionalitats principals de l'aplicació i dels actors que hi intervenen. A continuació, es descriuen individualment els 10 casos d'ús identificats, especificant-ne l'objectiu, els actors implicats i el funcionament previst.
+
+\subsubsection{CU1. Gestionar cursos i estructura organitzativa}
+
+\paragraph{Objectiu}
+Permetre gestionar els cursos de l'agrupament i configurar l'estructura organitzativa corresponent a cadascun, incloent-hi les branques, els equips i les comissions.
+
+\paragraph{Actors principals}
+Administrador.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per gestionar els cursos i l'estructura organitzativa.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de gestió de cursos.
+    \item L'usuari selecciona un curs existent o inicia la creació d'un curs nou.
+    \item Si es crea un curs nou, l'usuari n'introdueix la informació necessària.
+    \item L'usuari configura l'estructura organitzativa del curs, definint les branques, els equips, les comissions i altres àmbits organitzatius necessaris.
+    \item El sistema valida la informació introduïda i desa els canvis.
+    \item El sistema informa l'usuari del resultat de l'operació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[3A.] L'usuari selecciona un curs existent.
+    El sistema mostra la seva configuració i permet consultar-la i modificar-la.
+
+    \item[5A.] La informació introduïda no és vàlida o incompleta.
+    El sistema informa l'usuari dels errors detectats i li permet corregir les dades abans de desar els canvis.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item El curs i la seva estructura organitzativa queden registrats o actualitzats a l'aplicació.
+\end{itemize}
+
+
+\subsubsection{CU2. Gestionar usuaris, rols i permisos}
+
+\paragraph{Objectiu}
+Permetre gestionar els usuaris de l'aplicació i controlar els permisos d'accés a les funcionalitats del sistema mitjançant l'assignació de rols.
+
+\paragraph{Actors principals}
+Administrador.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per gestionar els usuaris, els rols i els permisos.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de gestió d'usuaris.
+    \item El sistema mostra els usuaris registrats i les opcions disponibles per gestionar-los.
+    \item L'usuari selecciona un usuari existent o inicia el registre d'un usuari nou.
+    \item L'usuari introdueix o modifica les dades corresponents.
+    \item L'usuari assigna el rol corresponent, d'acord amb les responsabilitats de la persona dins de l'agrupament.
+    \item El sistema valida la informació introduïda i desa els canvis.
+    \item El sistema informa l'usuari del resultat de l'operació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[3A.] L'usuari selecciona un usuari existent.
+    El sistema mostra les seves dades i permet consultar-les o modificar-les.
+
+    \item[6A.] La informació introduïda no és vàlida o incompleta.
+    El sistema informa l'usuari dels errors detectats i li permet corregir les dades abans de desar els canvis.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item Les dades dels usuaris queden registrades o actualitzades a l'aplicació.
+    \item Els rols assignats queden associats als usuaris corresponents.
+\end{itemize}
+
+
+
+\subsubsection{CU3. Gestionar infants i joves}
+
+\paragraph{Objectiu}
+Permetre registrar i gestionar la informació dels infants i joves de l'agrupament, així com assignar-los a la branca corresponent.
+
+\paragraph{Actors principals}
+Administrador.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per gestionar els infants i joves.
+    \item Hi ha un curs configurat amb les branques corresponents.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de gestió d'infants i joves.
+    \item El sistema mostra els infants i joves registrats i les opcions disponibles per gestionar-los.
+    \item L'usuari inicia el registre d'un infant o jove nou.
+    \item L'usuari introdueix les dades corresponents.
+    \item L'usuari selecciona la branca a la qual pertany l'infant o jove.
+    \item El sistema valida la informació introduïda i desa el registre.
+    \item El sistema informa l'usuari del resultat de l'operació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[2A.] L'usuari selecciona un infant o jove existent.
+    El sistema mostra les seves dades i permet consultar-les i modificar-les.
+
+    \item[6A.] La informació introduïda no és vàlida o incompleta.
+    El sistema informa l'usuari dels errors detectats i li permet corregir les dades abans de desar els canvis.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item Les dades de l'infant o jove queden registrades o actualitzades a l'aplicació.
+    \item L'infant o jove queda assignat a la branca corresponent.
+\end{itemize}
+
+
+\subsubsection{CU4. Gestionar pressupost}
+
+\paragraph{Objectiu}
+Permetre a l'administrador definir el pressupost global d'un curs de l'agrupament i distribuir-lo entre les diferents estructures organitzatives.
+
+\paragraph{Actors principals}
+Administrador.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per gestionar els pressupostos.
+    \item Hi ha un curs creat amb la seva estructura organitzativa configurada.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de gestió del pressupost d'un curs.
+    \item El sistema mostra el pressupost del curs seleccionat, si ja existeix.
+    \item L'usuari introdueix o modifica l'import del pressupost global del curs.
+    \item L'usuari distribueix el pressupost entre les estructures organitzatives existents, assignant a cadascuna l'import corresponent.
+    \item El sistema valida les dades introduïdes i comprova que la distribució pressupostària sigui coherent amb el pressupost global.
+    \item El sistema desa el pressupost i la distribució entre les estructures organitzatives.
+    \item El sistema informa l'usuari del resultat de l'operació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[2A.] Encara no hi ha cap pressupost definit per al curs.
+    El sistema permet introduir un pressupost global nou.
+
+    \item[5A.] La distribució pressupostària no és coherent amb el pressupost global o hi ha dades no vàlides.
+    El sistema informa l'usuari dels errors detectats i li permet corregir les dades abans de desar els canvis.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item El pressupost global del curs queda registrat o actualitzat a l'aplicació.
+    \item Els imports assignats a les diferents estructures organitzatives queden registrats i vinculats al pressupost del curs.
+\end{itemize}
+
+
+\subsubsection{CU5. Gestionar ingressos i despeses}
+
+\paragraph{Objectiu}
+Permetre registrar i gestionar els moviments econòmics de l'agrupament, tant els ingressos com les despeses, associant-los a l'activitat corresponent i permetent adjuntar un document justificatiu en el cas de les despeses.
+
+\paragraph{Actors principals}
+Cap.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per gestionar els moviments econòmics.
+    \item Hi ha un curs configurat i les activitats corresponents estan registrades a l'aplicació.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de gestió d'ingressos i despeses.
+    \item El sistema mostra els moviments econòmics registrats i les opcions disponibles per gestionar-los.
+    \item L'usuari inicia el registre d'un moviment econòmic nou.
+    \item L'usuari selecciona si es tracta d'un ingrés o d'una despesa.
+    \item L'usuari introdueix les dades del moviment econòmic i l'associa a l'activitat corresponent.
+    \item Si es tracta d'una despesa, l'usuari pot adjuntar el document justificatiu corresponent.
+    \item El sistema valida la informació introduïda i desa el moviment econòmic.
+    \item El sistema informa l'usuari del resultat de l'operació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[3A.] L'usuari selecciona un moviment econòmic existent.
+    El sistema mostra les seves dades i permet consultar-les o modificar-les.
+
+    \item[6A.] L'usuari registra una despesa sense adjuntar cap document justificatiu.
+    El sistema permet continuar amb el registre de la despesa sense adjuntar el document.
+
+    \item[7A.] La informació introduïda no és vàlida o incompleta.
+    El sistema informa l'usuari dels errors detectats i li permet corregir les dades abans de desar els canvis.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item El moviment econòmic queda registrat o actualitzat a l'aplicació i associat a l'activitat corresponent.
+    \item Si s'ha adjuntat un document justificatiu, aquest queda associat a la despesa corresponent.
+\end{itemize}
+
+
+\subsubsection{CU6. Consultar balanços i generar justificants}
+
+\paragraph{Objectiu}
+Permetre consultar la informació econòmica de l'agrupament mitjançant balanços i generar justificants a partir de la informació econòmica consultada.
+
+\paragraph{Actors principals}
+Cap.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per consultar la informació econòmica.
+    \item Hi ha un curs seleccionat amb informació econòmica registrada a l'aplicació.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de consulta de balanços.
+    \item El sistema mostra les opcions disponibles per consultar la informació econòmica.
+    \item L'usuari selecciona l'àmbit del balanç que vol consultar.
+    \item El sistema recupera la informació econòmica corresponent i mostra el balanç resultant.
+    \item Si ho desitja, l'usuari sol·licita generar un justificant a partir de la informació consultada.
+    \item El sistema genera el document justificatiu corresponent.
+    \item El sistema posa el document a disposició de l'usuari.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[3A.] L'usuari selecciona un àmbit sense moviments econòmics registrats.
+    El sistema informa l'usuari que no hi ha informació econòmica disponible per a la consulta.
+
+    \item[5A.] L'usuari només vol consultar el balanç.
+    El sistema mostra la informació econòmica sense generar cap document justificatiu.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item El balanç corresponent queda mostrat a l'usuari.
+    \item Si s'ha sol·licitat un justificant, el document queda generat i disponible per a l'usuari.
+\end{itemize}
+
+
+\subsubsection{CU7. Gestionar activitats}
+
+\paragraph{Objectiu}
+Permetre crear i gestionar les activitats de l'agrupament, definint-ne la informació corresponent i seleccionant les unitats organitzatives que hi participen.
+
+\paragraph{Actors principals}
+Cap.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per gestionar les activitats.
+    \item Hi ha un curs configurat amb la seva estructura organitzativa definida.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de gestió d'activitats.
+    \item El sistema mostra les activitats registrades i les opcions disponibles per gestionar-les.
+    \item L'usuari inicia la creació d'una activitat nova.
+    \item L'usuari introdueix la informació corresponent a l'activitat.
+    \item L'usuari selecciona les unitats organitzatives que participaran en l'activitat.
+    \item El sistema valida la informació introduïda i desa l'activitat.
+    \item El sistema informa l'usuari del resultat de l'operació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[3A.] L'usuari selecciona una activitat existent.
+    El sistema mostra les seves dades i permet consultar-les o modificar-les.
+
+    \item[5A.] L'usuari no selecciona cap unitat organitzativa participant.
+    El sistema permet continuar amb el registre de l'activitat si no és obligatori especificar-ne les unitats participants.
+
+    \item[6A.] La informació introduïda no és vàlida o incompleta.
+    El sistema informa l'usuari dels errors detectats i li permet corregir les dades abans de desar els canvis.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item L'activitat queda registrada o actualitzada a l'aplicació.
+    \item Les unitats organitzatives seleccionades queden associades a l'activitat.
+\end{itemize}
+
+
+\subsubsection{CU8. Consultar agenda}
+
+\paragraph{Objectiu}
+Permetre consultar l'agenda de l'agrupament per conèixer les activitats programades i la informació associada a cadascuna.
+
+\paragraph{Actors principals}
+Cap.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per consultar l'agenda.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de consulta de l'agenda.
+    \item El sistema mostra les activitats programades a l'agenda.
+    \item L'usuari selecciona una activitat per consultar-ne els detalls.
+    \item El sistema mostra la informació disponible de l'activitat seleccionada.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[2A.] No hi ha activitats programades per al període consultat.
+    El sistema informa l'usuari que no hi ha activitats disponibles a l'agenda per a aquest període.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item L'usuari ha pogut consultar les activitats programades i, si escau, els detalls de l'activitat seleccionada.
+\end{itemize}
+
+
+\subsubsection{CU9. Registrar i consultar assistència}
+
+\paragraph{Objectiu}
+Permetre registrar i consultar l'assistència dels infants i joves a les activitats de l'agrupament.
+
+\paragraph{Actors principals}
+Cap.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per gestionar l'assistència.
+    \item L'activitat corresponent està registrada a l'aplicació i té les unitats participants definides.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat de gestió de l'assistència.
+    \item El sistema mostra les activitats disponibles per registrar o consultar l'assistència.
+    \item L'usuari selecciona l'activitat corresponent.
+    \item El sistema mostra els infants i joves de les unitats participants en l'activitat.
+    \item L'usuari registra l'assistència dels participants.
+    \item El sistema desa la informació de l'assistència.
+    \item El sistema informa l'usuari del resultat de l'operació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[3A.] L'usuari selecciona una activitat amb assistència registrada prèviament.
+    El sistema mostra les dades existents i permet consultar-les o modificar-les.
+
+    \item[4A.] L'activitat no té cap unitat participant definida.
+    El sistema informa l'usuari que no hi ha participants associats a l'activitat.
+
+    \item[5A.] L'usuari només vol consultar l'assistència.
+    El sistema mostra la informació registrada sense modificar-la.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item L'assistència dels participants queda registrada o actualitzada a l'aplicació.
+    \item Si només s'ha consultat l'assistència, la informació registrada es manté sense canvis.
+\end{itemize}
+
+
+\subsubsection{CU10. Exportar informació}
+
+\paragraph{Objectiu}
+Permetre exportar informació de l'aplicació a un format descarregable per disposar dels documents generats en un repositori extern.
+
+\paragraph{Actors principals}
+Cap.
+
+\paragraph{Precondicions}
+\begin{itemize}
+    \item L'usuari està autenticat a l'aplicació.
+    \item L'usuari disposa dels permisos necessaris per exportar informació.
+    \item La informació que es vol exportar està disponible a l'aplicació.
+\end{itemize}
+
+\paragraph{Flux principal}
+\begin{enumerate}
+    \item L'usuari accedeix a la funcionalitat d'exportació d'informació.
+    \item El sistema mostra les opcions d'exportació disponibles.
+    \item L'usuari selecciona la informació o els documents que vol exportar.
+    \item El sistema prepara els documents corresponents.
+    \item El sistema genera un fitxer descarregable amb la informació seleccionada.
+    \item El sistema informa l'usuari del resultat de l'exportació.
+\end{enumerate}
+
+\paragraph{Fluxos alternatius}
+\begin{itemize}
+    \item[3A.] No hi ha informació disponible per exportar.
+    El sistema informa l'usuari que no hi ha contingut disponible per a l'exportació seleccionada.
+
+    \item[5A.] No es pot completar l'exportació.
+    El sistema informa l'usuari que s'ha produït un error i que els documents no s'han pogut exportar.
+\end{itemize}
+
+\paragraph{Postcondicions}
+\begin{itemize}
+    \item Si l'exportació s'ha completat correctament, els documents seleccionats queden disponibles a l'aplicació per a la seva descàrrega.
+\end{itemize}
+
+\section{Diagrames de seqüència}
+
+Per concretar el funcionament de les principals funcionalitats de l'aplicació, s'han elaborat quatre diagrames de seqüència UML. Aquests diagrames representen l'ordre de les interaccions entre l'usuari, la interfície i els elements del sistema implicats en cada procés. També permeten mostrar les validacions que es realitzen i les respostes que es generen en funció del resultat de les operacions.
+
+\subsubsection{CU1. Configuració de cursos i estructura organitzativa}
+
+Tal com es mostra a la Figura~\ref{fig:cu1.1},
+l'administrador inicia el procés introduint les dades del curs.
+Abans de crear-lo, el sistema comprova que no existeixi cap
+altre curs actiu. Si ja n'existeix un, s'informa l'administrador
+i no es continua amb la creació. En cas contrari, el sistema
+registra el curs i permet configurar-ne l'estructura
+organitzativa.
+
+Per a cada unitat organitzativa, la interfície invoca
+l'operació \texttt{crearUnitatOrganitzativa()}, que encapsula
+la lògica necessària per validar les dades i registrar la unitat
+dins del curs. El desenvolupament intern d'aquesta operació es
+mostra a la Figura~\ref{fig:cu1.2}, que
+parteix de la mateixa crida entre la interfície i el servei
+de gestió de cursos i n'especifica les validacions i el procés
+de creació.
+
+Posteriorment, l'administrador pot assignar responsables a les
+unitats organitzatives mitjançant l'operació
+\texttt{assignarRol()}. La Figura~\ref{fig:cu1.3}
+desenvolupa aquesta operació a partir de la mateixa crida
+entre la interfície i el servei, detallant la validació de
+l'usuari i de la unitat organitzativa abans de registrar
+el rol corresponent. Si alguna validació falla, el sistema
+informa l'administrador i no completa l'assignació.
+
+Finalment, quan s'han completat les operacions de configuració,
+el sistema confirma el resultat del procés. Aquesta
+organització separa el flux general de la lògica interna de
+les operacions encapsulades, fet que facilita la lectura
+dels diagrames i la comprensió de les responsabilitats
+de cada component.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/CU1.1.png}
+    \caption{Diagrama de seqüència CU1.1 — Configuració de cursos i estructura organitzativa. Font: Elaboració pròpia.}
+    \label{fig:cu1.1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/CU1.2.png}
+    \caption{Diagrama de seqüència CU1.2 — Crear unitats organitzatives. Font: Elaboració pròpia.}
+    \label{fig:cu1.2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/CU1.3.png}
+    \caption{Diagrama de seqüència CU1.3 — Assignar rols. Font: Elaboració pròpia.}
+    \label{fig:cu1.3}
+\end{figure}
+
+\subsubsection{Configuració del pressupost}
+
+El segon diagrama mostra el procés de definició del pressupost global d'un curs i la seva distribució entre les unitats organitzatives. L'administrador introdueix l'import global i el sistema consulta si ja existeix un pressupost per al curs seleccionat. En funció d'aquest resultat, el pressupost es crea o s'actualitza.
+
+A continuació, es defineixen les assignacions pressupostàries de les diferents unitats organitzatives. Per a cada assignació, el sistema valida la unitat i comprova que l'import estigui disponible dins del pressupost global. Si la informació és correcta, es registra l'assignació; altrament, s'informa de l'error perquè l'administrador pugui corregir les dades. Finalment, es mostra un resum del pressupost i de l'import disponible.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/cu4.png}
+    \caption{Diagrama de seqüència de la configuració del pressupost i les assignacions pressupostàries. Font: Elaboració pròpia.}
+    \label{fig:seq-pressupost}
+\end{figure}
+
+
+\subsubsection{CU7. Creació d'activitats i assignació de participants}
+
+El conjunt de diagrames de seqüència d'aquest cas d'ús representa la creació d'una activitat i la configuració dels seus participants. En primer lloc, el diagrama de la figura \ref{fig:cu7.1} mostra com el cap introdueix les dades de l'activitat i com el sistema comprova que existeixi un curs actiu i que la unitat organitzativa seleccionada sigui vàlida abans de crear-la.
+
+Un cop creada l'activitat, es poden configurar els participants mitjançant dos processos diferenciats. D'una banda, el diagrama de la figura \ref{fig:cu7.2} mostra l'assignació de les branques participants: el sistema valida cadascuna de les branques seleccionades i recupera els infants i joves que hi pertanyen per registrar-ne la participació. D'altra banda, el diagrama de la figura \ref{fig:cu7.3} representa l'assignació directa d'usuaris a l'activitat.
+
+Aquesta separació permet diferenciar la participació dels infants i joves, que es gestiona mitjançant l'entitat corresponent, de la participació dels usuaris. Els tres diagrames també contemplen els casos en què es detecten dades no vàlides, en què el sistema informa dels errors corresponents. En conjunt, representen les diferents etapes del procés de creació i configuració d'una activitat.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/CU7.1.png}
+    \caption{Diagrama de seqüència CU7.1 — Crear activitat. Font: Elaboració pròpia.}
+    \label{fig:cu7.1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/CU7.2.png}
+    \caption{Diagrama de seqüència CU7.2 — Assignar branques participants. Font: Elaboració pròpia.}
+    \label{fig:cu7.2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/CU7.3.png}
+    \caption{Diagrama de seqüència CU7.3 — Assignar usuaris participants. Font: Elaboració pròpia.}
+    \label{fig:cu7.3}
+\end{figure}
+
+\subsubsection{Registre de moviments econòmics i justificants}
+
+El quart diagrama descriu el registre d'ingressos i despeses. El cap introdueix les dades del moviment econòmic, incloent-hi el tipus, el concepte, l'import, la data i, si escau, l'activitat associada. El sistema valida l'activitat abans de registrar el moviment en l'entitat corresponent, diferenciant els ingressos de les despeses.
+
+En el cas que es vulgui adjuntar un document justificatiu, el cap selecciona el fitxer i el sistema el registra i l'associa al moviment econòmic corresponent. Aquesta operació és opcional i no forma part obligatòria del registre inicial. Si les dades introduïdes no són vàlides, el sistema informa dels errors i no confirma l'operació com a completada.
+
+Aquest procés il·lustra com la informació econòmica i la documentació justificativa queden relacionades dins de l'aplicació, facilitant-ne la consulta posterior.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{visuals/cu5.png}
+    \caption{Diagrama de seqüència del registre de moviments econòmics i la gestió de justificants. Font: Elaboració pròpia.}
+    \label{fig:seq-economia}
+\end{figure}
+
+En conjunt, els diagrames mostren com les operacions principals de l'aplicació es desenvolupen mitjançant la interacció entre la interfície, els components de gestió i les entitats del model conceptual. Les validacions i els fluxos alternatius representats permeten concretar el comportament esperat del sistema davant de situacions habituals i d'errors d'entrada de dades.
+
+
+

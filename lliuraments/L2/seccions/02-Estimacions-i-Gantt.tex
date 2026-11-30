@@ -1,0 +1,311 @@
+\section{Recursos}
+
+Per dur a terme les tasques definides anteriorment, el projecte requereix recursos humans i materials que permetin desenvolupar l'aplicació, gestionar-ne la planificació i documentar els resultats obtinguts.
+
+\subsection{Recursos humans}
+
+El projecte serà desenvolupat íntegrament per l'autor del TFG, que assumirà diferents rols professionals segons la naturalesa de cada tasca. Aquests rols, definits prèviament en l'apartat de gestió econòmica, són els següents:
+
+\begin{itemize}
+    \item \textbf{Cap de projecte:} responsable de la planificació, el seguiment de les tasques, la gestió dels recursos i el control del desenvolupament del projecte.
+    
+    \item \textbf{Dissenyador UX/UI:} responsable del disseny de les interfícies i de l'experiència d'ús de l'aplicació.
+    
+    \item \textbf{Analista de software:} responsable de l'anàlisi dels requeriments, la definició de l'arquitectura i el disseny del model de dades.
+    
+    \item \textbf{Desenvolupador:} responsable de la implementació de les funcionalitats de l'aplicació i de la integració amb els serveis externs necessaris.
+    
+    \item \textbf{Tester:} responsable de verificar el funcionament correcte de les funcionalitats mitjançant proves i de detectar possibles errors.
+\end{itemize}
+
+Tot i que aquests rols corresponen a una única persona, la seva diferenciació permet identificar les responsabilitats associades a cada tasca i estimar-ne els costos de manera coherent.
+
+\subsection{Recursos materials}
+
+El desenvolupament del projecte es durà a terme a l'espai de treball habitual de l'autor, utilitzant un ordinador portàtil amb connexió a Internet. També es disposarà d'un telèfon mòbil Android per executar i provar l'aplicació durant el desenvolupament. Per validar-ne el funcionament en dispositius iOS, es preveu comptar amb la col·laboració de persones usuàries que disposin d'un iPhone.
+
+Pel que fa a les eines de programari, s'utilitzaran diferents recursos per al desenvolupament de l'aplicació, el control de versions, la gestió del projecte i la documentació. Per facilitar-ne la identificació en la planificació, s'assigna un identificador a cadascun:
+
+\begin{itemize}
+    \item \textbf{r1 -- Visual Studio Code:} editor de codi font utilitzat per implementar i mantenir l'aplicació.
+    
+    \item \textbf{r2 -- React Native + Expo:} tecnologies utilitzades per desenvolupar l'aplicació mòbil per a Android i iOS.
+    
+    \item \textbf{r3 -- GitHub:} eina utilitzada per al control de versions i la gestió del repositori de codi font.
+    
+    \item \textbf{r4 -- GitHub Copilot Education:} eina d'assistència al desenvolupament utilitzada com a suport durant la programació.
+    
+    \item \textbf{r5 -- Trello:} eina utilitzada per organitzar i fer el seguiment de les tasques mitjançant una metodologia Kanban.
+    
+    \item \textbf{r6 -- LaTeX:} eina utilitzada per redactar i mantenir la memòria del TFG.
+    
+    \item \textbf{r7 -- Google Drive:} servei utilitzat com a repositori documental per conservar els documents generats per l'aplicació i la documentació que calgui mantenir al llarg dels diferents cursos.
+\end{itemize}
+\newpage
+
+\section{Estimacions}
+
+\begin{longtable}{|p{1.5cm}|p{2.5cm}|p{5cm}|p{2.5cm}|}
+
+\hline
+\rowcolor{encapcalat}
+\textbf{Codi} & \textbf{Durada (h)} & \textbf{Dependències} & \textbf{Recursos} \\
+\hline
+\endfirsthead
+
+\hline
+\rowcolor{encapcalat}
+\textbf{Codi} & \textbf{Durada (h)} & \textbf{Dependències} & \textbf{Recursos} \\
+\hline
+\endhead
+
+% Gestió del projecte
+\rowcolor{gpclara}
+\textbf{GP1} & 25 & -- & r5, r6 \\
+\hline
+\rowcolor{gpclara}
+\textbf{GP2} & 15 & GP1 & r5, r6 \\
+\hline
+\rowcolor{gpclara}
+\textbf{GP3} & 12 & GP2 & r5, r6 \\
+\hline
+\rowcolor{gpclara}
+\textbf{GP4} & 18 & GP3 & r5, r6 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{GP} & \textbf{70} & & \\
+\hline
+
+% Inception
+\rowcolor{gpclara}
+\textbf{I1} & 15 & GP4 & r5, r6 \\
+\hline
+\rowcolor{gpclara}
+\textbf{I2} & 10 & I1 & r1, r2, r3 \\
+\hline
+\rowcolor{gpclara}
+\textbf{I3} & 15 & I1 & r1, r5 \\
+\hline
+\rowcolor{gpclara}
+\textbf{I4} & 15 & I1 & r1, r3 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{I} & \textbf{55} & & \\
+\hline
+
+% Configuració i control d'accés
+\rowcolor{gpclara}
+\textbf{ACC1} & 15 & I2, I4 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ACC2} & 20 & ACC1, I4 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ACC3} & 15 & ACC2 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{ACC} & \textbf{50} & & \\
+\hline
+
+% Gestió de membres
+\rowcolor{gpclara}
+\textbf{PER1} & 15 & ACC2, I4 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{PER} & \textbf{15} & & \\
+\hline
+
+% Gestió d'activitats
+\rowcolor{gpclara}
+\textbf{ACT1} & 25 & PER1, ACC3, I3, I4 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ACT2} & 20 & ACT1 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ACT3} & 15 & ACT1 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ACT4} & 20 & ACT1, PER1 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ACT5} & 15 & ACT4 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{ACT} & \textbf{95} & & \\
+\hline
+
+% Gestió econòmica
+\rowcolor{gpclara}
+\textbf{ECO1} & 15 & ACC2 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ECO2} & 25 & ECO1, ACT1, PER1 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ECO3} & 25 & ECO1, ACT1 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ECO4} & 15 & ECO2, ECO3 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpclara}
+\textbf{ECO5} & 20 & ECO1, ECO2, ECO3 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{ECO} & \textbf{100} & & \\
+\hline
+
+% Consulta i informes econòmics
+\rowcolor{gpclara}
+\textbf{INF1} & 20 & ECO4, ECO5 & r1, r2, r3, r4 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{INF} & \textbf{20} & & \\
+\hline
+
+% Integració amb serveis externs
+\rowcolor{gpclara}
+\textbf{INT1} & 25 & ACT3, ACT4, ECO4, INF1 & r1, r2, r3, r7 \\
+\hline
+\rowcolor{gpclara}
+\textbf{INT2} & 10 & INT1, ACC2 & r1, r2, r3, r7 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{INT} & \textbf{35} & & \\
+\hline
+
+% Documentació i comunicació
+\rowcolor{gpclara}
+\textbf{DC1} & 20 & -- & r3, r5 \\
+\hline
+\rowcolor{gpclara}
+\textbf{DC2} & 40 & -- & r3, r5, r6 \\
+\hline
+\rowcolor{gpclara}
+\textbf{DC3} & 10 & -- & r5 \\
+\hline
+\rowcolor{gpclara}
+\textbf{DC4} & 30 & DC2 & r5, r6 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{DC} & \textbf{100} & & \\
+\hline
+
+% Total
+\rowcolor{encapcalat}
+\textbf{} & \textbf{540} & & \\
+\hline
+
+\caption{Estimació de les tasques del projecte. Font: Elaboració pròpia}
+\label{tab:estimacio-tasques}
+
+\end{longtable}
+
+\newpage
+
+\section{Diagrama de Gantt}
+
+
+\begin{figure}[htbp]
+\centering
+
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    x unit=0.062cm,
+    vgrid={*{9}{draw=none}, solid},
+    y unit title=0.65cm,
+    y unit chart=0.45cm,
+    title height=1,
+    bar height=0.55,
+    title label font=\scriptsize\bfseries,
+    bar label font=\small,
+    milestone label font=\small,
+    bar/.append style={rounded corners=1pt},
+    title/.append style={fill=green!15},
+    title label node/.append style={font=\tiny\bfseries, align=center, text=black},
+    bar label node/.append style={text=black},
+]{1}{190}
+
+% Calendari
+\gantttitle{Setembre 2026}{40}
+\gantttitle{Octubre 2026}{40}
+\gantttitle{Novembre 2026}{50}
+\gantttitle{Desembre 2026}{40}
+\gantttitle{Gener}{20} \\
+
+\gantttitle{7}{10}
+\gantttitle{14}{10}
+\gantttitle{21}{10}
+\gantttitle{28}{10}
+\gantttitle{5}{10}
+\gantttitle{12}{10}
+\gantttitle{19}{10}
+\gantttitle{26}{10}
+\gantttitle{2}{10}
+\gantttitle{9}{10}
+\gantttitle{16}{10}
+\gantttitle{23}{10}
+\gantttitle{30}{10}
+\gantttitle{7}{10}
+\gantttitle{14}{10}
+\gantttitle{21}{10}
+\gantttitle{28}{10}
+\gantttitle{4}{10}
+\gantttitle{11}{10} \\
+
+% Gestió del projecte
+\ganttbar[bar/.append style={fill=ganttgp}]{GP1}{1}{20} \\
+\ganttbar[bar/.append style={fill=ganttgp}]{GP2}{21}{30} \\
+\ganttbar[bar/.append style={fill=ganttgp}]{GP3}{31}{40} \\
+\ganttbar[bar/.append style={fill=ganttgp}]{GP4}{41}{50} \\
+
+% Inception
+\ganttbar[bar/.append style={fill=gantti}]{I1}{51}{55} \\
+\ganttbar[bar/.append style={fill=gantti}]{I2}{56}{64} \\
+\ganttbar[bar/.append style={fill=gantti}]{I3}{56}{69} \\
+\ganttbar[bar/.append style={fill=gantti}]{I4}{56}{69} \\
+
+% Configuració i control d'accés
+\ganttbar[bar/.append style={fill=ganttacc}]{ACC1}{70}{75} \\
+\ganttbar[bar/.append style={fill=ganttacc}]{ACC2}{76}{82} \\
+\ganttbar[bar/.append style={fill=ganttacc}]{ACC3}{83}{87} \\
+
+% Gestió de membres
+\ganttbar[bar/.append style={fill=ganttper}]{PER1}{88}{92} \\
+
+% Gestió d'activitats
+\ganttbar[bar/.append style={fill=ganttact}]{ACT1}{93}{100} \\
+\ganttbar[bar/.append style={fill=ganttact}]{ACT2}{101}{118} \\
+\ganttbar[bar/.append style={fill=ganttact}]{ACT3}{101}{112} \\
+\ganttbar[bar/.append style={fill=ganttact}]{ACT4}{101}{118} \\
+\ganttbar[bar/.append style={fill=ganttact}]{ACT5}{119}{123} \\
+
+% Gestió econòmica
+\ganttbar[bar/.append style={fill=gantteco}]{ECO1}{124}{128} \\
+\ganttbar[bar/.append style={fill=gantteco}]{ECO2}{128}{143} \\
+\ganttbar[bar/.append style={fill=gantteco}]{ECO3}{128}{143} \\
+\ganttbar[bar/.append style={fill=gantteco}]{ECO4}{144}{151} \\
+\ganttbar[bar/.append style={fill=gantteco}]{ECO5}{144}{155} \\
+
+% Consulta i informes econòmics
+\ganttbar[bar/.append style={fill=ganttinf}]{INF1}{156}{162} \\
+
+% Integració amb serveis externs
+\ganttbar[bar/.append style={fill=ganttint}]{INT1}{163}{170} \\
+\ganttbar[bar/.append style={fill=ganttint}]{INT2}{171}{173} \\
+
+% Documentació i comunicació
+\ganttbar[bar/.append style={fill=ganttdoc}]{DC1}{51}{180} \\
+\ganttbar[bar/.append style={fill=ganttdoc}]{DC2}{51}{180} \\
+\ganttbar[bar/.append style={fill=ganttdoc}]{DC3}{51}{180} \\
+\ganttbar[bar/.append style={fill=ganttdoc}]{DC4}{181}{190}
+
+\end{ganttchart}%
+}
+
+\caption{Planificació temporal del projecte mitjançant un diagrama de Gantt. Font: Elaboració pròpia.}
+\label{fig:gantt-projecte}
+
+\end{figure}

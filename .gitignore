@@ -1,0 +1,24 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lol
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.run.xml
+*.xdv
+*.bcf
+*.nav
+*.snm
+*.vrb
+*.dvi
+
+# Editor files
+.vscode/
+.DS_Store

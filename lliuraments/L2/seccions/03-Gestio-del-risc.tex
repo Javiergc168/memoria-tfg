@@ -1,0 +1,125 @@
+\chapter{Gestió de riscos i plans alternatius}
+
+\section{Desviacions estimades}
+
+Dels riscos identificats anteriorment, s'han seleccionat aquells que poden tenir un impacte directe en la planificació temporal del projecte i provocar desviacions en les hores de treball estimades. En concret, s'han considerat la manca d'experiència amb les tecnologies, les dificultats d'integració amb serveis externs, la complexitat tècnica i els possibles retards en la validació amb les persones usuàries. La resta de riscos no s'inclouen en aquesta taula perquè es consideren aspectes que cal gestionar durant el desenvolupament, però que no s'han traduït en una desviació horària específica en aquesta estimació.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{|p{8.5cm}|p{2.5cm}|p{3cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Risc} & \textbf{Probabilitat} & \textbf{Desviació estimada} \\
+\hline
+Manca d'experiència amb les eines i tecnologies de desenvolupament seleccionades
+& Alta
+& +30 h \\
+\hline
+Dependència de serveis externs i dificultats d'integració
+& Mitjana
+& +20 h \\
+\hline
+Complexitat tècnica superior a l'estimada
+& Mitjana
+& +30 h \\
+\hline
+Dificultats o retards en la validació de l'aplicació amb les persones usuàries
+& Mitjana
+& +10 h \\
+\hline
+\end{tabular}
+
+\caption{Riscos identificats i desviació estimada. Font: Elaboració pròpia.}
+\label{tab:riscos}
+\end{table}
+
+\newpage
+
+\section{Plans alternatius}
+
+Per absorbir les possibles desviacions horàries, s'estableix un pla de contingència basat en la reducció progressiva de l'abast funcional del projecte.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{2.2cm}|p{4cm}|p{7.2cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Desviació} & \textbf{Mesura correctora} & \textbf{Justificació} \\
+\hline
++10 h &
+Reduir el temps dedicat a ajustos estètics i millores secundàries. &
+Permet recuperar temps sense eliminar funcionalitats previstes ni comprometre els objectius principals del projecte. \\
+\hline
++20 h &
+Simplificar funcionalitats complementàries i reduir-ne l'abast. &
+Es prioritza la implementació de les funcionalitats essencials davant de millores que no són imprescindibles per al funcionament de l'aplicació. \\
+\hline
++30 h &
+Ometre la integració amb Google Drive (25 h). &
+L'aplicació pot continuar funcionant sense aquesta integració, encara que la gestió dels documents generats s'hagi de fer manualment. \\
+\hline
++40 h &
+Ometre el control de l'assistència. &
+Aquesta funcionalitat no és imprescindible per mantenir el nucli de gestió interna i econòmica de l'agrupament. \\
+\hline
++50 h &
+Ometre la gestió de participants. &
+Es prioritzen les funcionalitats centrals de l'aplicació, prescindint de la gestió específica de participants si el temps disponible no permet desenvolupar-la adequadament. \\
+\hline
++60 h &
+Simplificar o ometre la consulta i elaboració d'informació econòmica. &
+Es poden deixar per a una ampliació futura els informes i les consultes més elaborats, mantenint, sempre que sigui possible, el registre bàsic d'ingressos i despeses. \\
+\hline
+\end{tabular}
+\caption{Mesures correctores davant de desviacions horàries. Font: Elaboració pròpia.}
+\label{tab:contingencia}
+\end{table}
+
+\newpage
+
+\section{Enfoc per prioritat}
+
+\begin{table}[htbp]
+\centering
+\caption{Priorització de les tasques de desenvolupament}
+\label{tab:prioritats-tasques}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{2.2cm}|p{11.8cm}|}
+\hline
+\textbf{Prioritat} & \textbf{Tasques} \\
+\hline
+\textbf{Alta} &
+\begin{itemize}
+    \item Configuració dels cursos i de l'estructura organitzativa.
+    \item Gestió dels usuaris, autenticació, rols i permisos.
+    \item Gestió dels membres (infants i joves) i assignació a les branques.
+    \item Gestió de les activitats i dels seus participants.
+    \item Registre d'ingressos, pagaments i despeses, amb la possibilitat d'adjuntar justificants.
+    \item Definició dels pressupostos i assignacions pressupostàries.
+    \item Consulta de balanços econòmics i comparació amb els pressupostos.
+\end{itemize}
+\\
+\hline
+\textbf{Mitjana} &
+\begin{itemize}
+    \item Gestió de l'assistència dels participants.
+    \item Gestió específica dels campaments i dels seus balanços econòmics.
+    \item Agenda i consulta cronològica de les activitats.
+    \item Generació d'informes econòmics i de justificacions de subvencions.
+    \item Exportació de dades economiques i d'activitat.
+    \item Exportació d'informació relevant pel tancament del curs.
+\end{itemize}
+\\
+\hline
+\textbf{Baixa} &
+\begin{itemize}
+    \item Integració amb Google Drive per conservar documents.
+    \item Integració amb Google Forms.
+    \item Integració amb l`Àrea de Famílies.
+    \item Reconeixement automàtic de dades mitjançant OCR en tiquets i justificants.
+\end{itemize}
+\\
+\hline
+\end{tabular}
+\end{table}

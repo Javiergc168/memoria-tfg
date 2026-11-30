@@ -1,0 +1,131 @@
+\chapter{Abast}
+
+\section{Objectiu general}
+
+L'objectiu general del projecte és dissenyar i desenvolupar una aplicació que faciliti la gestió i el seguiment de l'activitat d'un agrupament escolta mitjançant la centralització i la relació de la informació associada a les activitats. La solució ha de facilitar la consulta i el seguiment de la informació dels participants, l'assistència, els pagaments, les despeses i la documentació, així com donar suport a les tasques administratives i econòmiques de l'agrupament.
+
+\section{Objectius específics}
+
+L'objectiu general es concreta en els següents objectius específics:
+
+\begin{itemize}
+    \item Analitzar les necessitats i els processos de gestió d'un agrupament escolta, identificant les principals dificultats descrites en els capítols anteriors.
+
+    \item Definir una proposta de solució adequada a les necessitats identificades.
+
+    \item Dissenyar una arquitectura i un model de dades que permetin estructurar i relacionar de manera coherent la informació generada durant l'activitat de l'agrupament.
+
+    \item Desenvolupar la solució proposada d'acord amb l'anàlisi, els requeriments i el disseny realitzats.
+
+    \item Facilitar que la informació necessària per al seguiment administratiu i econòmic de l'agrupament es generi i es mantingui a partir de la gestió habitual de les seves activitats.
+
+    \item Mantenir la compatibilitat de la solució amb l'ecosistema d'eines utilitzat actualment per l'agrupament, de manera que la incorporació de l'aplicació no impliqui substituir les eines que continuen sent útils per a la seva gestió.
+
+    \item Validar la solució mitjançant proves que permetin comprovar el correcte funcionament del sistema i el compliment dels requeriments establerts.
+
+    \item Avaluar la solució desenvolupada i analitzar en quina mesura facilita la gestió i el seguiment de l'activitat de l'agrupament i dona resposta a les necessitats identificades inicialment.
+\end{itemize}
+
+\section{Requeriments}
+
+Els requisits del sistema defineixen les funcionalitats i les propietats que haurà de tenir l'aplicació per assolir els objectius establerts. Es poden dividir en requisits funcionals, que descriuen les funcionalitats que oferirà el sistema, i requisits no funcionals, que defineixen les seves característiques i limitacions.
+
+\subsection{Requeriments funcionals}
+
+Els requeriments funcionals defineixen les principals capacitats que haurà d'oferir l'aplicació per donar resposta a les necessitats de gestió de l'agrupament.
+
+\begin{itemize}
+    \item \textbf{RF01 -- Gestió de l'organització:} El sistema ha de permetre gestionar l'organització de l'agrupament al llarg dels diferents cursos, incloent-hi la seva estructura organitzativa i les responsabilitats assignades als usuaris.
+
+    \item \textbf{RF02 -- Gestió d'accessos:} El sistema ha de permetre controlar l'accés a la informació i a les funcionalitats de l'aplicació d'acord amb els rols i les responsabilitats de cada usuari.
+
+    \item \textbf{RF03 -- Gestió d'infants i joves:} El sistema ha de permetre gestionar la informació dels infants i joves de l'agrupament i la seva organització segons les branques corresponents.
+
+    \item \textbf{RF04 -- Gestió d'activitats:} El sistema ha de permetre gestionar les activitats de l'agrupament i consultar-ne la informació mitjançant una agenda cronològica.
+
+    \item \textbf{RF05 -- Gestió de participants i assistència:} El sistema ha de permetre gestionar la participació dels infants, joves i caps en les activitats de l'agrupament i fer-ne el seguiment de l'assistència.
+
+    \item \textbf{RF06 -- Gestió econòmica:} El sistema ha de permetre gestionar la informació econòmica de l'agrupament, incloent-hi els pressupostos, els ingressos, els pagaments, les despeses i els justificants corresponents.
+
+    \item \textbf{RF07 -- Seguiment econòmic i pressupostari:} El sistema ha de permetre consultar l'estat econòmic de les activitats i dels diferents àmbits de gestió, així com fer el seguiment dels pressupostos i dels moviments econòmics registrats.
+
+    \item \textbf{RF08 -- Elaboració d'informació econòmica i administrativa:} El sistema ha de permetre consultar i recopilar informació de l'agrupament per facilitar les tasques de seguiment administratiu i de justificació de subvencions.
+
+    \item \textbf{RF09 -- Integració amb Google Drive:} El sistema ha de permetre transferir i conservar a Google Drive documentació generada a partir de la informació gestionada per l'aplicació.
+
+    \item \textbf{RF10 -- Tancament i continuïtat dels cursos:} El sistema ha de permetre gestionar el tancament d'un curs, conservar la informació històrica necessària i preparar l'organització del curs següent.
+\end{itemize}
+
+\subsection{Requeriments no funcionals}
+
+Els requeriments no funcionals defineixen les característiques i restriccions que haurà de complir el sistema, més enllà de les funcionalitats que ofereix. Aquests requisits s'han definit tenint en compte l'abast del projecte i s'avaluaran mitjançant proves funcionals, comprovacions tècniques i la validació de l'aplicació amb casos d'ús representatius.
+
+\begin{itemize}
+    \item \textbf{RNF01 -- Control d'accés:} El sistema ha de garantir que cada usuari només pugui consultar i modificar la informació dels àmbits als quals tingui accés autoritzat. Aquest comportament s'ha de verificar mitjançant proves amb usuaris amb assignacions diferents.
+
+    \item \textbf{RNF02 -- Protecció de dades:} El sistema ha de limitar l'accés a les dades personals i tractar-les d'acord amb els principis i requisits de protecció de dades aplicables. El desenvolupament i les proves de l'aplicació s'han de dur a terme amb dades fictícies.
+
+    \item \textbf{RNF03 -- Usabilitat:} La interfície ha de ser clara i comprensible per facilitar que els caps puguin dur a terme les tasques habituals de gestió d'activitats i de registre econòmic sense necessitat de coneixements tècnics avançats. La usabilitat s'avaluarà mitjançant proves amb usuaris i tasques representatives.
+
+    \item \textbf{RNF04 -- Integritat de les dades:} El sistema ha de mantenir la coherència de les dades i de les relacions entre activitats, àmbits i moviments econòmics. Les consultes de balanços han de reflectir correctament els moviments registrats, evitant-ne la duplicació en els resultats agregats.
+
+    \item \textbf{RNF05 -- Fiabilitat de la integració externa:} Els errors en la comunicació amb Google Drive no han de provocar la pèrdua de la informació registrada a l'aplicació. El sistema ha de permetre detectar les actualitzacions que no s'hagin completat i tornar-les a intentar. Aquest requisit es comprovarà mitjançant proves que simulin errors en la integració.
+\end{itemize}
+
+\section{Possibles obstacles i riscos}
+
+El desenvolupament del projecte pot estar condicionat per diferents obstacles i riscos relacionats amb la definició i implementació de la solució.
+
+\begin{itemize}
+    \item \textbf{R01 -- Complexitat de la gestió econòmica:} La relació entre pressupostos, pagaments, despeses i balanços pot requerir una anàlisi detallada per garantir la coherència del model de dades i dels càlculs.
+    \item \textbf{R02 -- Abast del projecte:} El nombre de funcionalitats previstes pot fer créixer l'abast del projecte. Serà necessari prioritzar les funcionalitats principals per garantir que el desenvolupament sigui assumible dins del període disponible.
+    \item \textbf{R03 -- Gestió de documents:} L'emmagatzematge i la gestió dels justificants poden generar necessitats addicionals d'emmagatzematge, seguretat i control d'accés.
+    \item \textbf{R04 -- Ús des de dispositius mòbils:} Les funcionalitats relacionades amb la captura de justificants hauran de tenir en compte les diferències entre dispositius i navegadors mòbils.
+    \item \textbf{R05 -- Protecció de dades personals:} La gestió de dades de membres i participants requereix tenir en compte els requisits aplicables en matèria de protecció de dades.
+    \item \textbf{R06 -- Canvis en els requeriments:} Les necessitats concretes de l'agrupament poden evolucionar durant el desenvolupament, fet que pot requerir revisar o prioritzar els requeriments inicials.
+    \item \textbf{R07 -- Validació amb persones usuàries:} La correcta validació de la solució dependrà de poder contrastar-la amb les persones que realitzen les tasques de gestió de l'agrupament.
+\end{itemize}
+
+\subsection{Possibles ampliacions futures}
+
+Tot i que el projecte se centra en el desenvolupament d'una primera versió funcional de l'aplicació, es plantegen diverses possibles ampliacions que podrien incrementar-ne la utilitat i adaptar-la a noves necessitats de l'agrupament:
+
+\begin{itemize}
+    \item \textbf{Integració amb l'Àrea de Famílies:} estudiar la possibilitat d'importar les dades dels infants i joves des de l'Àrea de Famílies per evitar haver-les d'introduir manualment i facilitar-ne el manteniment.
+
+    \item \textbf{Integració amb Google Forms:} facilitar el seguiment de les respostes dels formularis enviats a les famílies, permetent identificar quins participants encara no han respost i consultar l'estat de participació.
+
+    \item \textbf{Automatització del registre de despeses mitjançant OCR:} incorporar un sistema de reconeixement òptic de caràcters (OCR) que permeti extreure automàticament informació dels justificants, com ara la data, l'import o el proveïdor, reduint la introducció manual de dades.
+
+    \item \textbf{Suport per a diversos agrupaments escoltes:} ampliar l'aplicació perquè permeti gestionar diversos agrupaments des d'una mateixa plataforma, mantenint separades les dades i els permisos de cadascun.
+
+    \item \textbf{Integració amb l'estructura organitzativa de la MEG:} explorar la possibilitat d'estendre la gestió a un nivell organitzatiu superior, facilitant la coordinació entre agrupaments i la gestió compartida de processos com ara les compres, el seguiment de pagaments o trimestralitats i l'elaboració de balanços econòmics conjunts.
+\end{itemize}
+
+Aquestes ampliacions queden fora de l'abast inicial del projecte i es plantegen com a possibles línies de desenvolupament futur. La seva viabilitat i prioritat s'haurien de valorar en funció de les necessitats detectades, de les possibilitats d'integració amb els sistemes existents i dels recursos disponibles.
+
+\chapter{Metodologia i rigor}
+
+\section{Metodologia de treball}
+
+El desenvolupament del projecte es durà a terme seguint una metodologia basada en Kanban per a la gestió i el seguiment de les tasques, complementada amb l'ús de Git per al control de versions del codi. Aquestes eines s'adapten a les característiques del projecte, ja que es tracta d'un desenvolupament individual que requereix una planificació flexible i un seguiment continu de l'evolució del treball.
+
+Kanban permet visualitzar les tasques pendents, les que es troben en curs i les que ja s'han completat, facilitant la identificació de bloquejos i la priorització del treball. En aquest projecte s'utilitzarà Trello per gestionar el tauler de tasques. Cada tasca estarà associada, sempre que sigui possible, a una funcionalitat o un requisit del sistema, i inclourà una prioritat i una data prevista de finalització. Les tasques s'organitzaran segons el seu estat i s'actualitzaran a mesura que avanci el desenvolupament.
+
+La planificació del projecte s'estructurarà en fites amb dates objectiu, relacionades amb els principals resultats que s'han d'assolir durant el desenvolupament. Aquestes fites permetran disposar de referències temporals per valorar si el projecte evoluciona segons el previst, sense establir iteracions de durada fixa. La planificació es podrà ajustar en funció del progrés real i de les necessitats que es detectin durant el desenvolupament.
+
+Per al control de versions s'utilitzarà Git, que permetrà registrar l'evolució del codi i recuperar versions anteriors quan sigui necessari. Els canvis es registraran mitjançant commits amb missatges descriptius i, quan sigui possible, s'hi indicarà la tasca de Trello a la qual corresponen. D'aquesta manera, es podrà relacionar el treball planificat amb els canvis realitzats en la implementació.
+
+\section{Seguiment del projecte}
+
+El seguiment del projecte es durà a terme mitjançant la revisió periòdica del tauler de Trello, l'historial de Git i les reunions setmanals amb el director del TFG. Aquests mecanismes permetran comparar el progrés real amb la planificació inicial, identificar possibles desviacions i prendre decisions sobre les prioritats i l'abast del projecte.
+
+A Trello es registrarà l'estat de les tasques, la seva prioritat i la data prevista de finalització. Durant el seguiment, es revisarà quines tasques s'havien previst completar, quines s'han finalitzat i quines continuen pendents. En cas que una tasca superi la data prevista, se n'analitzaran les causes i es valorarà si cal modificar-ne la planificació o prioritzar altres tasques.
+
+L'historial de Git complementarà aquesta informació, ja que permetrà consultar els canvis incorporats al codi i contrastar-los amb les tasques registrades a Trello. Això facilitarà la comprovació dels avenços de la implementació i permetrà mantenir una traçabilitat entre els requisits, les tasques de desenvolupament i els canvis realitzats.
+
+Les reunions setmanals amb el director del TFG es plantejaran com a sessions de revisió del progrés. En aquestes reunions es compararà l'estat actual del projecte amb el que s'havia previst assolir segons la planificació i les fites establertes. També s'hi presentaran els avenços realitzats, les dificultats trobades i les tasques que puguin estar endarrerides.
+
+A partir d'aquesta revisió, es decidiran els ajustos necessaris per a la setmana següent. Aquests podran consistir a reordenar les prioritats, redistribuir les tasques pendents o modificar les dates previstes. Si les desviacions comprometen l'assoliment dels objectius dins del temps disponible, també es valorarà, conjuntament amb el director, la necessitat de revisar l'abast de les funcionalitats previstes, mantenint com a prioritat les que siguin essencials per assolir els objectius del projecte.
+
+Les decisions preses durant aquestes reunions es reflectiran en l'actualització del tauler de Trello i, si escau, en la revisió de les fites de planificació. D'aquesta manera, el seguiment no es limitarà a descriure l'estat del projecte, sinó que servirà per orientar les decisions i adaptar el desenvolupament a l'evolució real del treball.

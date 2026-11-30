@@ -1,0 +1,592 @@
+% COPILOT-DRAFT: redacció generada amb Claude Code. Revisar abans de tancar.
+\chapter{Disseny funcional i tècnic}
+\label{cap:disseny}
+
+\section{Visió general del disseny}
+\label{sec:disseny-visio}
+
+Al capítol anterior s'ha descrit la solució des d'un punt de vista funcional: quines dades gestiona l'aplicació, quins actors hi intervenen, quins casos d'ús cobreix i com es desenvolupen les interaccions principals. Aquest capítol aborda la mateixa solució des d'una perspectiva tècnica i descriu com està estructurat el sistema per donar resposta a aquestes necessitats.
+
+La solució es compon d'un únic backend, que concentra les dades i la lògica de negoci i les ofereix a través d'una API, i de dos clients que la consumeixen, cadascun adaptat a un perfil d'usuari: una aplicació mòbil per als caps i un panell d'administració web per a l'administrador.
+
+Un criteri que travessa tot el disseny és que el backend és l'única autoritat sobre les regles de negoci i els permisos. Els clients presenten la informació i guien l'usuari, però qualsevol operació es valida al servidor. Així, la coherència de les dades i la seguretat no depenen del client des del qual s'accedeix, i tots dos clients apliquen exactament les mateixes regles.
+
+El disseny parteix del model conceptual presentat al capítol anterior i el concreta en una estructura tècnica. Per aquest motiu, a més de descriure els components de la solució, el capítol explica els punts en què l'estructura de dades i el comportament del sistema refinen el model conceptual i justifica cadascuna d'aquestes decisions.
+
+Aquesta versió de la memòria correspon a un lliurament intermedi, i el desenvolupament de la solució continua fins al lliurament final. Per aquest motiu, el capítol descriu el disseny complet de la solució prevista i distingeix dos tipus d'elements que encara no estan implementats. D'una banda, els elements pendents formen part de l'abast del projecte i es preveu implementar-los abans del lliurament final; s'indiquen amb una anotació destacada, com ara \pendent{registre de l'assistència.} D'altra banda, les extensions futures són funcionalitats de prioritat baixa que el disseny pot acollir però que no es preveu incloure en el lliurament final; s'indiquen de la manera següent: \futur{integració amb Google Drive.} La resta d'elements descrits al capítol ja estan implementats.
+
+El capítol avança de la visió de conjunt cap al detall. En primer lloc, es presenten l'arquitectura tècnica de la solució i les tecnologies de cada capa (apartat~\ref{sec:disseny-arquitectura}), i es relacionen els requisits del projecte amb els components i les decisions de disseny que els resolen (apartat~\ref{sec:disseny-requisits}). A continuació, es descriuen el model de dades (apartat~\ref{sec:disseny-dades}), el disseny intern del backend (apartat~\ref{sec:disseny-backend}) i el dels dos clients (apartat~\ref{sec:disseny-frontend}). Finalment, s'explica la integració amb els serveis externs i amb les eines que ja utilitza l'agrupament (apartat~\ref{sec:disseny-integracio}).
+
+\section{Arquitectura tècnica de la solució}
+\label{sec:disseny-arquitectura}
+
+La figura~\ref{fig:arquitectura} mostra l'arquitectura tècnica de la solució, organitzada en quatre capes (presentació, comunicació, negoci i persistència) i complementada amb un servei de correu electrònic extern. Cada capa només es comunica amb la immediatament inferior, de manera que els clients no accedeixen mai directament a la base de dades. El backend i els dos clients es desenvolupen en repositoris independents, cosa que permet fer evolucionar cada part per separat mentre es mantingui el contracte que defineix l'API. Aquest apartat presenta la funció i les tecnologies de cada capa, i els apartats següents en detallen el disseny.
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  node distance=6mm,
+  capa/.style={font=\footnotesize\bfseries, text=encapcalat!80!black, anchor=east, align=right},
+  caixa/.style={draw=encapcalat, fill=gpclara, rounded corners=2pt, align=center, inner sep=4pt, minimum height=12mm},
+  modul/.style={draw=encapcalat, fill=white, rounded corners=1pt, align=center, font=\footnotesize, minimum height=7mm, inner sep=2pt},
+  fletxa/.style={-{Stealth[length=2mm]}, draw=encapcalat!80!black, thick},
+  doble/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, draw=encapcalat!80!black, thick},
+  actor/.style={font=\footnotesize\itshape, align=center},
+]
+  % Capa de presentació
+  \node[caixa, minimum width=52mm] (mobil) at (-3.05,0)
+    {\textbf{Aplicació mòbil}\\ React Native + Expo (TypeScript)\\ \footnotesize Android, iOS i navegador};
+  \node[caixa, minimum width=52mm] (panell) at (3.05,0)
+    {\textbf{Panell d'administració}\\ React + Vite (TypeScript)\\ \footnotesize navegador d'ordinador};
+  \node[actor, above=4mm of mobil] (caps) {Caps};
+  \node[actor, above=4mm of panell] (admin) {Administrador};
+  \draw[fletxa] (caps) -- (mobil);
+  \draw[fletxa] (admin) -- (panell);
+
+  % Capa de comunicació
+  \node[caixa, fill=gpfosca!45, minimum width=116mm, minimum height=10mm] (api) at (0,-2.1)
+    {\textbf{API REST} (HTTP + JSON) amb autenticació JWT};
+  \draw[doble] (mobil.south) -- (mobil.south |- api.north);
+  \draw[doble] (panell.south) -- (panell.south |- api.north);
+
+  % Capa de negoci
+  \node[modul, minimum width=20mm] (m1) at (-4.4,-4.75) {usuaris};
+  \node[modul, minimum width=20mm, right=2mm of m1] (m2) {organitzacio};
+  \node[modul, minimum width=20mm, right=2mm of m2] (m3) {infantsjoves};
+  \node[modul, minimum width=20mm, right=2mm of m3] (m4) {pressupost};
+  \node[modul, minimum width=20mm, right=2mm of m4] (m5) {activitats};
+  \node[font=\footnotesize\bfseries, anchor=south] (titolbackend) at (0,-4.15)
+    {Backend: Django + Django REST Framework (Python)};
+  \begin{scope}[on background layer]
+    \node[caixa, fit=(titolbackend)(m1)(m5), inner sep=3mm] (backend) {};
+  \end{scope}
+  \draw[doble] (api.south) -- (api.south |- backend.north);
+
+  % Capa de persistència
+  \node[caixa, minimum width=55mm, below=9mm of backend] (bd)
+    {\textbf{PostgreSQL 17}\\ \footnotesize esquema gestionat amb migracions};
+  \draw[doble] (backend.south) -- (bd.north) node[midway, right, font=\footnotesize\itshape] {ORM de Django};
+
+  % Execució en contenidors
+  \begin{scope}[on background layer]
+    \node[draw=encapcalat!70, dashed, rounded corners=3pt, fit=(backend)(bd), inner sep=2.5mm] (docker) {};
+  \end{scope}
+  \node[font=\footnotesize\itshape, anchor=north west, text=encapcalat!80!black] at (docker.south west) {Docker Compose};
+
+  % Servei extern, fora dels contenidors
+  \node[caixa, dashed, fill=white, minimum width=40mm, minimum height=10mm, anchor=north] (correu)
+    at ([yshift=-8mm] docker.south -| m5)
+    {\textbf{Servei de correu extern}\\ \footnotesize Gmail (SMTP)};
+  \draw[fletxa] (backend.south -| correu.north) -- (correu.north);
+
+  % Noms de les capes
+  \node[capa] at ([xshift=-2mm] docker.west |- mobil) {Presentació};
+  \node[capa] at ([xshift=-2mm] docker.west |- api) {Comunicació};
+  \node[capa] at ([xshift=-2mm] docker.west |- backend) {Negoci};
+  \node[capa] at ([xshift=-2mm] docker.west |- bd) {Persistència};
+  \node[capa] at ([xshift=-2mm] docker.west |- correu) {Serveis\\ externs};
+\end{tikzpicture}
+\caption{Arquitectura tècnica de la solució en capes. Font: Elaboració pròpia.}
+\label{fig:arquitectura}
+\end{figure}
+
+\paragraph{Capa de presentació.} Està formada pels dos clients, tots dos escrits en TypeScript. L'aplicació mòbil està construïda amb React Native i Expo, que generen l'aplicació per a Android i per a iOS a partir d'una única base de codi i que permeten executar-la també en un navegador. El panell d'administració és una aplicació web construïda amb React i Vite. La separació en dos clients respon a les necessitats de cada perfil: els caps fan les tasques del dia a dia des del mòbil, mentre que l'administrador configura cada curs (cursos, unitats, comptes, infants i joves i pressupost) amb llistats i formularis extensos, més adequats per a un ordinador. El disseny de tots dos clients es descriu a l'apartat~\ref{sec:disseny-frontend}.
+
+\paragraph{Capa de comunicació.} Els clients i el backend es comuniquen mitjançant una API REST sobre HTTP, que intercanvia les dades en format JSON. L'autenticació es basa en JSON Web Tokens (JWT): en iniciar sessió, el backend lliura un testimoni d'accés, vàlid durant 15 minuts, que acompanya cada petició, i un testimoni de renovació, vàlid durant 7 dies, que permet obtenir nous testimonis d'accés sense tornar a introduir la contrasenya. Com que el servidor no ha de guardar l'estat de les sessions, aquest mecanisme s'adapta bé a les aplicacions mòbils. Els recursos i les convencions de l'API es descriuen a l'apartat~\ref{sub:backend-api}, i la gestió de la sessió als clients, a l'apartat~\ref{sec:disseny-frontend}.
+
+\paragraph{Capa de negoci.} El backend està implementat en Python amb Django i Django REST Framework, que proporcionen l'accés a la base de dades, la serialització, l'autenticació i la gestió de permisos sobre els quals es construeix l'API. El codi s'organitza en cinc aplicacions, una per a cada àmbit del domini: \texttt{usuaris} (comptes i autenticació), \texttt{organitzacio} (cursos, unitats i rols), \texttt{infantsjoves} (infants i joves i la seva assignació a branques), \texttt{pressupost} (pressupost del curs i assignacions a les unitats) i \texttt{activitats} (activitats, organitzadors i participants). L'estructura interna d'aquestes aplicacions es detalla a l'apartat~\ref{sec:disseny-backend}.
+
+\paragraph{Capa de persistència.} Les dades es desen en una base de dades relacional PostgreSQL~17, a la qual el backend accedeix a través de l'ORM de Django. L'esquema es defineix a partir dels models de cada aplicació i evoluciona mitjançant migracions. El model de dades es descriu a l'apartat~\ref{sec:disseny-dades}.
+
+\paragraph{Serveis externs.} El backend envia els correus electrònics associats als comptes d'usuari a través del servidor SMTP de Gmail. Aquesta integració es descriu a l'apartat~\ref{sub:integracio-correu}.
+
+\paragraph{Execució.} El backend i la base de dades s'executen com a dos contenidors orquestrats amb Docker Compose. La base de dades conserva les dades en un volum persistent, i el backend no s'inicia fins que aquesta està preparada per acceptar connexions. Totes les credencials, com les de la base de dades, les del compte de l'administrador o les del servei de correu, es proporcionen mitjançant variables d'entorn, de manera que no formen part del codi i cada entorn pot tenir la seva pròpia configuració. Durant el desenvolupament, els servidors dels dos clients redirigeixen cap al backend les peticions adreçades a \texttt{/api}, de manera que el navegador o el dispositiu es comunica amb un únic origen.
+
+\section{Correspondència entre els requisits i el disseny}
+\label{sec:disseny-requisits}
+
+La taula~\ref{tab:requisits-disseny} relaciona cada requisit funcional definit a l'abast del projecte amb els casos d'ús que el desenvolupen, l'aplicació i les entitats del backend que el suporten i les parts dels clients a través de les quals s'hi accedeix. D'aquesta manera es pot seguir cada necessitat identificada fins al component tècnic que la resol. Els recursos concrets de l'API es detallen a l'apartat~\ref{sub:backend-api}.
+
+La taula mostra que els requisits de configuració (RF01 a RF03, RF10 i la part pressupostària de RF06 i RF07) es resolen al panell d'administració, mentre que la gestió de les activitats i dels seus participants (RF04 i RF05) es resol a l'aplicació mòbil. Les parts que encara no estan implementades s'hi indiquen com a pendents, i la integració amb Google Drive hi figura com a extensió futura.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{5.5cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Requisit} & \textbf{Backend: aplicació i entitats} & \textbf{Clients} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{encapcalat}
+\textbf{Requisit} & \textbf{Backend: aplicació i entitats} & \textbf{Clients} \\
+\hline
+\endhead
+\textbf{RF01} Gestió de l'organització \newline (CU1)
+& \texttt{organitzacio}: \texttt{Curs}, \texttt{UnitatOrganitzativa}, \texttt{Branca} i \texttt{Rol}. Cada curs es crea amb les cinc branques.
+& Panell: pàgines de cursos i d'unitats. \\
+\hline
+\textbf{RF02} Gestió d'accessos \newline (CU2)
+& \texttt{usuaris}: \texttt{Usuari}, amb l'estat del compte. Autenticació amb JWT, activació per correu i control d'accés segons els rols i l'estat del curs.
+& Panell: pàgina d'usuaris i pàgina pública d'activació. Aplicació mòbil: inici de sessió. \\
+\hline
+\textbf{RF03} Gestió d'infants i joves \newline (CU3)
+& \texttt{infantsjoves}: \texttt{InfantJove} i \texttt{AssignacioBranca}.
+& Panell: pàgina d'infants i joves. \\
+\hline
+\textbf{RF04} Gestió d'activitats \newline (CU7, CU8)
+& \texttt{activitats}: \texttt{Activitat}, amb unitat organitzadora, rol creador i rols organitzadors.
+& Aplicació mòbil: pantalles d'inici i d'activitats i formulari de creació. \pendent{detall, edició i eliminació d'activitats i agenda (CU8).} \\
+\hline
+\textbf{RF05} Participants i assistència \newline (CU7, CU9)
+& \texttt{activitats}: branques i caps participants, i una \texttt{Participacio} per a cada infant o jove de les branques participants. \pendent{registre de l'assistència (CU9).}
+& Aplicació mòbil: pas de participants del formulari de creació. \pendent{registre i consulta de l'assistència.} \\
+\hline
+\textbf{RF06} Gestió econòmica \newline (CU4, CU5)
+& \texttt{pressupost}: \texttt{Pressupost} i \texttt{AssignacioPressupostaria}. \pendent{moviments econòmics i justificants de despesa (CU5).}
+& Panell: pàgina de pressupost. \pendent{registre i consulta de moviments a l'aplicació mòbil.} \\
+\hline
+\textbf{RF07} Seguiment econòmic \newline (CU4, CU6)
+& Import disponible del pressupost, calculat a partir de les assignacions. \pendent{balanços d'activitat, d'unitat i generals (CU6).}
+& Panell: resum del pressupost. \pendent{pestanya de balanços de l'aplicació mòbil.} \\
+\hline
+\textbf{RF08} Informació administrativa \newline (CU6, CU10)
+& \pendent{generació de justificants i exportació d'informació (CU6, CU10).}
+& \pendent{sol·licitud i descàrrega dels documents.} \\
+\hline
+\textbf{RF09} Integració amb Google Drive \newline (CU10)
+& \futur{transferència de la documentació generada a Google Drive.}
+& --- \\
+\hline
+\textbf{RF10} Tancament i continuïtat dels cursos \newline (CU1, CU10)
+& Estats del curs, que determinen l'accés dels usuaris; els cursos tancats es conserven en mode de consulta. \pendent{exportació de la informació d'un curs en el seu tancament (CU10).}
+& Panell: canvi d'estat dels cursos. \\
+\hline
+
+\caption{Correspondència entre els requisits funcionals i els components de la solució. Font: Elaboració pròpia.}
+\label{tab:requisits-disseny}
+\end{longtable}
+}
+
+Els requisits no funcionals també condicionen el disseny, tot i que no es corresponen amb un únic component sinó amb criteris aplicats al conjunt del sistema. La taula~\ref{tab:requisits-no-funcionals} resumeix les decisions de disseny amb què es dona resposta a cadascun i indica l'apartat on es desenvolupen.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{9.7cm}|>{\raggedright\arraybackslash}p{1.7cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Requisit} & \textbf{Decisions de disseny} & \textbf{Apartat} \\
+\hline
+\textbf{RNF01} Control d'accés
+& Validació del testimoni a cada petició; API d'administració reservada a l'administrador; accés a la resta de dades segons els rols de l'usuari i l'estat del curs, comprovat sempre al backend.
+& \ref{sub:backend-acces} \\
+\hline
+\textbf{RNF02} Protecció de dades
+& Contrasenyes desades com a resum criptogràfic i definides només pel titular del compte; correu electrònic dels usuaris visible només per a l'administrador; desenvolupament i proves amb dades fictícies, sense enviar correus a adreces de prova.
+& \ref{sub:backend-acces}, \ref{sub:integracio-correu} \\
+\hline
+\textbf{RNF03} Usabilitat
+& Un client adaptat a cada perfil; sistema de disseny comú a l'aplicació mòbil; formularis per passos amb resum final; missatges d'error en català.
+& \ref{sec:disseny-frontend} \\
+\hline
+\textbf{RNF04} Integritat de les dades
+& Restriccions a la base de dades, imports amb precisió decimal, transaccions i bloqueig de files en les operacions concurrents.
+& \ref{sub:dades-integritat} \\
+\hline
+\textbf{RNF05} Fiabilitat de la integració externa
+& \futur{requisit associat a la integració amb Google Drive.}
+& \ref{sub:integracio-eines} \\
+\hline
+\end{tabular}
+\caption{Decisions de disseny associades als requisits no funcionals. Font: Elaboració pròpia.}
+\label{tab:requisits-no-funcionals}
+\end{table}
+
+\section{Disseny del model de dades i persistència}
+\label{sec:disseny-dades}
+
+El model conceptual presentat al capítol anterior descriu les entitats del domini i les seves relacions sense entrar en com s'emmagatzemen. En el disseny, aquest model es tradueix en un model lògic relacional, definit pels models de Django de cada aplicació del backend. La figura~\ref{fig:model-logic} mostra les taules resultants i les relacions entre elles.
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  t/.style={draw=encapcalat, rectangle split, rectangle split parts=2,
+    rectangle split part fill={gpfosca!55,gpclara}, rounded corners=1pt,
+    anchor=north, text width=32mm, inner sep=2.5pt, align=left},
+  tw/.style={t, text width=37mm},
+  tp/.style={t, draw=pendent, dashed, rectangle split part fill={pendent!12,white}, text=pendent},
+  fk/.style={-{Stealth[length=1.6mm]}, draw=encapcalat!80!black},
+  nm/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, draw=encapcalat!80!black, dashed},
+  et/.style={font=\tiny\itshape, fill=white, inner sep=1pt},
+]
+  % Columnes: 0, 3.8, 8, 12.2. Files: 0, -3.4, -6.7.
+  \node[t] (usuari) at (0,0) {\textbf{Usuari}\nodepart{two}email (únic)\\ nom, cognoms\\ password (resum)\\ estat\\ is\_superuser};
+  \node[t] (rol) at (3.8,0) {\textbf{Rol}\nodepart{two}\textit{usuari\_id}\\ \textit{unitat\_id}\\ únic (usuari, unitat)};
+  \node[t] (unitat) at (8,0) {\textbf{UnitatOrganitzativa}\nodepart{two}nom\\ tipus\\ \textit{curs\_id}};
+  \node[tw] (curs) at (12.2,0) {\textbf{Curs}\nodepart{two}any\_inici (únic)\\ estat};
+
+  % PENDENT: taules de moviments econòmics i justificants (caixa i fletxa discontínues en taronja).
+  \node[tp] (moviments) at (0,-3.4) {\textbf{[Pendent]}\nodepart{two}MovimentEconomic\\ (Ingres, Despesa)\\ DocumentJustificatiu};
+  \node[t] (activitat) at (3.8,-3.4) {\textbf{Activitat}\nodepart{two}nom, descripcio\\ data\_inici, data\_fi\\ \textit{unitat\_organitzadora\_id}\\ \textit{rol\_creador\_id}};
+  \node[t] (branca) at (8,-3.4) {\textbf{Branca}\nodepart{two}\textit{unitat\_id} (únic)};
+  \node[tw] (pressupost) at (12.2,-3.4) {\textbf{Pressupost}\nodepart{two}\textit{curs\_id} (únic)\\ import\_global};
+
+  \node[t] (infant) at (0,-6.7) {\textbf{InfantJove}\nodepart{two}nom, cognoms\\ any\_naixement};
+  \node[t] (participacio) at (3.8,-6.7) {\textbf{Participacio}\nodepart{two}\textit{activitat\_id}\\ \textit{infant\_jove\_id}\\ \textit{branca\_id}\\ únic (activitat, infant)};
+  \node[t] (assigbranca) at (8,-6.7) {\textbf{AssignacioBranca}\nodepart{two}\textit{infant\_jove\_id}\\ \textit{curs\_id}\\ \textit{branca\_id}\\ únic (infant, curs)};
+  \node[tw] (assigpress) at (12.2,-6.7) {\textbf{AssignacioPressupostaria}\nodepart{two}\textit{pressupost\_id}\\ \textit{unitat\_id}\\ import\_assignat\\ únic (pressupost, unitat)};
+
+  % Claus foranes (N:1 i 1:1)
+  \draw[fk] (rol.west |- 0,-0.75) -- (usuari.east |- 0,-0.75);
+  \draw[fk] (rol.east |- 0,-0.75) -- (unitat.west |- 0,-0.75);
+  \draw[fk] (unitat.east |- 0,-0.45) -- (curs.west |- 0,-0.45);
+  \draw[fk] (branca.north) -- node[et, right] {1:1} (unitat.south);
+  \draw[fk] (pressupost.north) -- node[et, right] {1:1} (curs.south);
+  \draw[fk] (assigpress.north) -- (pressupost.south);
+  \draw[fk] (assigbranca.north) -- (branca.south);
+  \draw[fk] (participacio.north) -- (activitat.south);
+  \draw[fk] (participacio.west |- 0,-7.3) -- (infant.east |- 0,-7.3);
+  \draw[fk] ([xshift=-6mm]activitat.north) -- node[et, left] {creador} ([xshift=-6mm]rol.south);
+  \draw[fk] (activitat.east |- 0,-4.6) -| (5.65,-1.45) -- (unitat.west |- 0,-1.45);
+  \node[et, rotate=90, anchor=north] at (5.68,-2.55) {organitzadora};
+  \draw[fk] ([xshift=-3mm]participacio.north east) |- (7.2,-5.75) -- (7.2,-5.75 |- branca.south);
+  \draw[fk] (assigbranca.south) -- ++(0,-2.5mm) -| (infant.south);
+  \draw[fk] (assigbranca.east |- 0,-7.1) -| (9.86,-0.85) -- (curs.west |- 0,-0.85);
+  \draw[fk] (assigpress.west |- 0,-7.5) -| (10.06,-1.2) -- (unitat.east |- 0,-1.2);
+  \draw[fk, draw=pendent, dashed] (moviments.east |- 0,-4.0) -- (activitat.west |- 0,-4.0);
+
+  % Relacions N:M (taules intermèdies generades per l'ORM)
+  \draw[nm] ([xshift=6mm]activitat.north) -- node[et, right] {organitzadors} ([xshift=6mm]rol.south);
+  \draw[nm] (activitat.east |- 0,-4.0) -- (branca.west |- 0,-4.0);
+  \node[et, anchor=south] at (5.98,-3.97) {branques};
+  \draw[nm] (usuari.south east) -- node[et, pos=0.45, left=1pt] {usuaris} ([xshift=-12mm]activitat.north);
+\end{tikzpicture}
+\caption{Model lògic de dades. Els camps en cursiva són claus foranes; les fletxes contínues indiquen relacions 1:N o 1:1 i les discontínues, relacions N:M. Totes les taules tenen una clau primària \texttt{id}. Font: Elaboració pròpia.}
+\label{fig:model-logic}
+\end{figure}
+
+\subsection{Del model conceptual al model lògic}
+\label{sub:dades-canvis}
+
+El model lògic manté les entitats i les relacions principals del model conceptual, però en concreta alguns aspectes a partir de les regles de negoci identificades durant el disseny. Els canvis principals són els següents:
+
+\begin{itemize}
+  \item \textbf{Curs.} En lloc d'un nom i d'unes dates d'inici i de fi, cada curs s'identifica únicament per l'any d'inici, i el nom (per exemple, «2026-2027») se'n deriva. D'aquesta manera, per crear un curs n'hi ha prou amb indicar un únic valor, i no hi pot haver dos cursos que comencin el mateix any. L'estat del curs pren quatre valors (en preparació, actiu, en tancament i tancat), que fixa l'administrador i que condicionen l'accés de la resta d'usuaris (apartat~\ref{sub:backend-acces}).
+
+  \item \textbf{Unitats organitzatives i branques.} L'especialització de \texttt{UnitatOrganitzativa} en \texttt{Branca} s'implementa amb una taula pròpia per a les branques, vinculada amb una relació un a un a la unitat corresponent. El tipus de la unitat (branca, equip o comissió) es fixa en el moment de crear-la, i la creació d'un curs genera automàticament les cinc branques de l'agrupament.
+
+  \item \textbf{Rol.} El rol deixa de tenir nom i descripció i esdevé un vincle entre un usuari i una unitat, únic per a cada parella. Les responsabilitats d'un usuari es deriven, per tant, de les unitats en què està inscrit. A més, cada usuari pot tenir com a màxim un rol en una branca de cada curs.
+
+  \item \textbf{Usuari.} El model d'usuari amplia el que proporciona Django: el correu electrònic substitueix el nom d'usuari com a identificador i credencial d'accés, i s'afegeix l'estat del compte (pendent d'activació, actiu o desactivat), que substitueix l'indicador d'actiu propi de Django. L'administrador es distingeix per la marca de superusuari.
+
+  \item \textbf{Infants i joves.} S'afegeix l'any de naixement, i la relació directa amb la branca se substitueix per l'entitat \texttt{AssignacioBranca}, que vincula un infant o jove, un curs i una branca d'aquell curs, amb com a màxim una assignació per infant i curs. Així es conserva la branca de cada curs anterior quan l'infant o jove canvia de branca, i és possible que encara no tingui branca assignada al curs següent.
+
+  \item \textbf{Activitats.} Cada activitat té una única unitat organitzadora, la del rol amb què s'ha creat, que no es pot canviar. Per permetre que diverses persones i unitats col·laborin en l'organització, s'hi afegeixen el rol creador i un conjunt de rols organitzadors. Les branques participants i els caps participants es representen amb relacions N:M independents.
+
+  \item \textbf{Participació.} A més de l'activitat i l'infant o jove, cada participació registra la branca per la qual s'ha incorporat l'infant o jove. D'aquesta manera, quan es retira una branca d'una activitat se n'eliminen exactament les participacions que li corresponen, encara que algun infant o jove hagi canviat de branca després. \pendent{atribut d'assistència de la participació; s'ha de concretar el conjunt de valors possibles.}
+
+  \item \textbf{Pressupost.} Els imports es representen amb el tipus decimal, amb dues xifres decimals, en lloc del tipus de coma flotant del model conceptual, per evitar errors d'arrodoniment en els càlculs econòmics.
+
+  \item \textbf{Moviments econòmics i justificants.} \pendent{taules de \texttt{MovimentEconomic}, \texttt{Ingres}, \texttt{Despesa} i \texttt{DocumentJustificatiu}. Abans d'implementar-les s'ha de concretar si els moviments es vinculen només a activitats o també a unitats i a l'àmbit general, quants justificants pot tenir una despesa i on s'emmagatzemen els fitxers.}
+\end{itemize}
+
+\subsection{Integritat de les dades}
+\label{sub:dades-integritat}
+
+La integritat de les dades no depèn només de les validacions del backend, sinó que també es garanteix a la mateixa base de dades, de manera que cap error de programació ni cap petició concurrent pot deixar-la en un estat incoherent. Per aconseguir-ho, el disseny combina els mecanismes següents:
+
+\begin{itemize}
+  \item \textbf{Restriccions d'unicitat.} Impedeixen duplicats com dos rols del mateix usuari a la mateixa unitat, dues assignacions de branca d'un infant o jove en el mateix curs o dues assignacions pressupostàries a la mateixa unitat. Les restriccions d'unicitat parcials garanteixen, a més, que com a màxim hi hagi un curs actiu i un curs en tancament.
+
+  \item \textbf{Restriccions de comprovació.} Els imports del pressupost i de les assignacions no poden ser negatius, i la data de finalització d'una activitat ha de ser posterior a la d'inici.
+
+  \item \textbf{Política d'eliminació.} Les claus foranes defineixen què passa quan s'elimina un registre. En general, l'eliminació es propaga en cascada: eliminar un curs elimina les seves unitats, branques, rols, pressupost i activitats, i eliminar una branca elimina les assignacions i les participacions que en depenen. L'única excepció és el rol creador d'una activitat, que queda buit si l'administrador elimina aquell rol, de manera que l'activitat es conserva.
+
+  \item \textbf{Transaccions i bloquejos.} Les operacions que modifiquen diversos registres s'executen dins d'una transacció, de manera que s'apliquen completes o no s'apliquen. Quan una regla depèn d'altres registres, com que l'import assignat no superi el pressupost disponible o que un usuari tingui una sola branca per curs, la fila afectada es bloqueja durant la comprovació perquè dues peticions simultànies no puguin superar-la alhora.
+
+  \item \textbf{Dades derivades.} Els valors que es poden calcular a partir d'altres dades, com el nom del curs o l'import disponible d'un pressupost, no s'emmagatzemen, de manera que no poden quedar desactualitzats. El mateix criteri s'aplica als balanços econòmics. \pendent{càlcul dels balanços a partir dels moviments.}
+
+\end{itemize}
+
+\section{Disseny del backend}
+\label{sec:disseny-backend}
+
+Aquest apartat aprofundeix en el backend presentat a l'apartat~\ref{sec:disseny-arquitectura}: com s'organitza el codi de les aplicacions, quines convencions segueix l'API, com es controla l'accés i quins processos s'executen de manera automàtica.
+
+\subsection{Organització del codi}
+\label{sub:backend-codi}
+
+A més de les cinc aplicacions de domini, el projecte inclou un mòdul de configuració comú, que reuneix els paràmetres del projecte, la definició de les rutes de l'API, el servei d'enviament de correus i el gestor d'errors. \pendent{aplicació per als moviments econòmics, els justificants i els balanços, amb la mateixa estructura que la resta.}
+
+Dins de cada aplicació, el codi se separa en capes amb responsabilitats diferenciades, tal com mostra la figura~\ref{fig:backend-capes}. Cada petició travessa les capes en el mateix ordre:
+
+\begin{itemize}
+  \item \textbf{Rutes.} Associen cada adreça de l'API amb la vista que l'atén.
+  \item \textbf{Vistes.} Defineixen els recursos de l'API i les operacions que admeten. Comproven l'autenticació i els permisos generals, apliquen els filtres de consulta i limiten les dades a les que l'usuari pot veure.
+  \item \textbf{Serialitzadors.} Tradueixen les dades entre el format JSON de l'API i els models, amb els noms dels camps en català, i validen el format i les restriccions de cada camp.
+  \item \textbf{Serveis.} Contenen les regles de negoci que impliquen diverses entitats o que depenen de l'usuari i de l'estat del curs, com ara qui pot modificar una activitat o si una assignació cap dins del pressupost disponible. També gestionen les transaccions i els bloquejos descrits a l'apartat~\ref{sub:dades-integritat}.
+  \item \textbf{Models.} Defineixen les entitats, les seves relacions i les restriccions de la base de dades.
+\end{itemize}
+
+Separar les regles de negoci en la capa de serveis permet reutilitzar-les des de diversos punts, com les vistes, les ordres de gestió o els processos automàtics, i provar-les de manera independent de la capa HTTP.
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  capa/.style={draw=encapcalat, fill=gpclara, rounded corners=2pt, minimum width=62mm, minimum height=9mm, align=center},
+  fletxa/.style={-{Stealth[length=2mm]}, draw=encapcalat!80!black, thick},
+  nota/.style={font=\footnotesize, align=left, text width=44mm, anchor=west},
+  extern/.style={draw=encapcalat, dashed, rounded corners=2pt, minimum width=62mm, minimum height=7mm, align=center},
+  app/.style={draw=encapcalat, fill=white, rounded corners=1pt, font=\footnotesize, minimum width=25mm, minimum height=6mm},
+]
+  \node[extern] (client) at (0,0) {Petició HTTP d'un client (JSON + JWT)};
+  \node[capa, below=5mm of client] (rutes) {\textbf{Rutes} (\texttt{urls})};
+  \node[capa, below=5mm of rutes] (vistes) {\textbf{Vistes} (\texttt{views})};
+  \node[capa, below=5mm of vistes] (serial) {\textbf{Serialitzadors} (\texttt{serializers})};
+  \node[capa, below=5mm of serial] (serveis) {\textbf{Serveis} (\texttt{services})};
+  \node[capa, below=5mm of serveis] (models) {\textbf{Models} (\texttt{models})};
+  \node[extern, below=5mm of models] (bd) {PostgreSQL (a través de l'ORM)};
+  \foreach \a/\b in {client/rutes, rutes/vistes, vistes/serial, serial/serveis, serveis/models, models/bd}
+    \draw[fletxa] (\a) -- (\b);
+
+  \node[nota] at ([xshift=4mm]rutes.east) {Adreça $\rightarrow$ vista};
+  \node[nota] at ([xshift=4mm]vistes.east) {Autenticació, permisos, filtres i abast de les dades visibles};
+  \node[nota] at ([xshift=4mm]serial.east) {JSON $\leftrightarrow$ model, noms en català, validació de camps};
+  \node[nota] at ([xshift=4mm]serveis.east) {Regles de negoci, accés per rol i estat del curs, transaccions i bloquejos};
+  \node[nota] at ([xshift=4mm]models.east) {Entitats, relacions i restriccions};
+
+  % Elements transversals del projecte
+  \node[app, minimum width=28mm, text width=26mm, align=center] (cfg) at (-5.6,-1.75) {\texttt{config}\\[-1pt] \scriptsize paràmetres, rutes, correu, errors};
+  \node[app, minimum width=28mm, text width=26mm, align=center, below=2mm of cfg] (sen) {\textbf{Senyals}\\[-1pt] \scriptsize processos automàtics};
+  \node[app, minimum width=28mm, text width=26mm, align=center, below=2mm of sen] (ord) {\textbf{Ordres de gestió}\\[-1pt] \scriptsize arrencada i dades de prova};
+  \node[font=\footnotesize\bfseries, above=1.5mm of cfg, align=center] (ttrans) {Elements\\ transversals};
+  \begin{scope}[on background layer]
+    \node[draw=encapcalat, fill=gpclara!50, rounded corners=2pt, fit=(ttrans)(ord), inner sep=2mm] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Capes de cada aplicació del backend, en l'ordre en què les travessa una petició, i elements transversals del projecte. Font: Elaboració pròpia.}
+\label{fig:backend-capes}
+\end{figure}
+
+\subsection{Disseny de l'API}
+\label{sub:backend-api}
+
+L'API segueix l'estil REST: cada entitat gestionable s'exposa com un recurs amb una adreça per a la col·lecció i una altra per a cada element, sobre les quals s'apliquen els mètodes HTTP habituals. La taula~\ref{tab:api} resumeix els recursos disponibles. El disseny segueix un conjunt de convencions comunes a tots ells:
+
+\begin{itemize}
+  \item \textbf{Tres grups de recursos.} Els recursos d'autenticació (\texttt{/api/auth/}) són públics i permeten iniciar sessió, renovar el testimoni d'accés i activar comptes. Els d'administració (\texttt{/api/admin/}) només són accessibles per a l'administrador, i els d'ús general, com les activitats, ho són segons els rols de cada usuari. Aquesta agrupació permet comprovar el permís de tot un grup de recursos en un únic punt.
+  \item \textbf{Modificacions parcials.} Les modificacions es fan sempre amb el mètode \texttt{PATCH}, que només envia els camps que canvien. No s'admet \texttt{PUT}, que exigiria enviar sempre el recurs complet.
+  \item \textbf{Català a tota l'API.} Els noms dels camps i tots els missatges d'error són en català, inclosos els que generen Django, Django REST Framework i la biblioteca de JWT, que es tradueixen mitjançant un catàleg propi i un gestor d'errors comú.
+  \item \textbf{Errors detallats i peticions atòmiques.} Els errors de validació s'indiquen per camp i, en les llistes d'elements (per exemple, les branques participants d'una activitat), per a cada element amb la seva posició. Com que cada petició s'aplica dins d'una transacció, si un sol element no és vàlid no es desa cap canvi, i el client pot mostrar tots els errors alhora perquè l'usuari els corregeixi d'una vegada.
+  \item \textbf{Llistes que substitueixen el conjunt.} En les relacions N:M, com els organitzadors o els participants d'una activitat, el client envia la llista completa d'identificadors i aquesta substitueix la que hi havia.
+  \item \textbf{Filtres per paràmetres.} Les col·leccions es poden filtrar amb paràmetres de consulta, com el curs (\texttt{?curs=}) o l'interval de dates de les activitats (\texttt{?des\_de=} i \texttt{?fins\_a=}), cosa que permet que l'aplicació mòbil demani només les dades que mostra.
+\end{itemize}
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{6.1cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Recurs} & \textbf{Operacions} & \textbf{Accés} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{encapcalat}
+\textbf{Recurs} & \textbf{Operacions} & \textbf{Accés} \\
+\hline
+\endhead
+\texttt{/api/auth/login/},\newline \texttt{/api/auth/refresh/} & POST & Públic (credencials o testimoni de renovació) \\
+\hline
+\texttt{/api/auth/activacio/},\newline \texttt{/api/auth/activacio/comprovar/} & POST & Públic (enllaç d'activació) \\
+\hline
+\texttt{/api/admin/usuaris/} & GET, POST, PATCH, DELETE; reenviament de l'enllaç d'activació & Administrador \\
+\hline
+\texttt{/api/admin/cursos/},\newline \texttt{/api/admin/unitats/} & GET, POST, PATCH, DELETE & Administrador \\
+\hline
+\texttt{/api/admin/rols/} & GET, POST, DELETE & Administrador \\
+\hline
+\texttt{/api/admin/infants-joves/} & GET, POST, PATCH, DELETE; eliminació de l'assignació d'un curs & Administrador \\
+\hline
+\texttt{/api/admin/pressupostos/},\newline \texttt{/api/admin/assignacions-}\newline\texttt{pressupostaries/} & GET, POST, PATCH, DELETE & Administrador \\
+\hline
+\texttt{/api/curs-actiu/} & GET & Usuaris amb rol al curs actiu \\
+\hline
+\texttt{/api/activitats/} & GET, POST, PATCH, DELETE & Lectura: usuaris amb rol al curs. Canvis: membres de les unitats organitzadores \\
+\hline
+\multicolumn{3}{|>{\raggedright\arraybackslash}p{15.2cm}|}{\pendent{recursos per als moviments econòmics, els justificants, els balanços, l'assistència i l'exportació.}} \\
+\hline
+\caption{Recursos de l'API del backend. Font: Elaboració pròpia.}
+\label{tab:api}
+\end{longtable}
+}
+
+\subsection{Autenticació i control d'accés}
+\label{sub:backend-acces}
+
+L'accés al sistema és tancat: no hi ha registre lliure i només l'administrador pot crear comptes. Un compte nou es crea a partir del correu electrònic, el nom i els cognoms, i queda pendent d'activació. El backend envia al titular un enllaç personal, vàlid durant 48 hores, que porta a la pàgina pública d'activació del panell, on la persona tria la seva contrasenya i el compte passa a estar actiu. Les contrasenyes es desen com a resum criptogràfic, de manera que ningú, ni tan sols l'administrador, les pot conèixer. Només els comptes actius poden iniciar sessió; un compte desactivat conserva les seves dades però no pot accedir-hi.
+
+Un cop autenticat, el control d'accés es fa en dos nivells. En primer lloc, els recursos d'administració exigeixen que l'usuari sigui l'administrador, sense que cap rol hi doni accés. En segon lloc, a la resta de recursos l'accés es deriva dels rols de l'usuari: un usuari només veu les dades dels cursos en què té algun rol, i les accions que hi pot fer depenen de l'estat del curs, tal com resumeix la taula~\ref{tab:estats-curs}. En el cas de les activitats, qualsevol usuari amb rol al curs les pot consultar, però només els membres de les unitats organitzadores les poden modificar o eliminar. Els usuaris amb rol al curs actiu també poden consultar el nom, els cognoms i les unitats dels altres caps, per poder-los triar com a organitzadors o participants, però mai no en veuen el correu electrònic. Quan un usuari demana un element d'un curs al qual no té accés, l'API respon com si no existís, de manera que no revela informació d'altres cursos.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{11.6cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Estat del curs} & \textbf{Accés dels usuaris amb rol al curs} \\
+\hline
+En preparació & Cap accés: l'administrador el prepara mentre el curs anterior continua actiu. \\
+\hline
+Actiu & Consulta i modificació. \\
+\hline
+En tancament & Consulta i canvis limitats; actualment, les activitats són només de consulta. \pendent{concretar quins canvis es permeten durant el tancament.} \\
+\hline
+Tancat & Només consulta, com a registre històric. \\
+\hline
+\end{tabular}
+\caption{Accés dels usuaris segons l'estat del curs. Font: Elaboració pròpia.}
+\label{tab:estats-curs}
+\end{table}
+
+L'administrador és un cas particular. Per poder fer canvis des de l'aplicació mòbil amb el mateix compte, el backend li assigna un rol a cada unitat de cada curs. Aquests rols són ocults: l'API no els mostra a ningú i no permet crear-los ni eliminar-los. A més, l'estat del curs no limita mai l'administrador, que pot consultar i modificar les dades de qualsevol curs. Així, les regles d'accés es basen sempre en els rols, sense excepcions específiques per a l'administrador en cada funcionalitat.
+
+\subsection{Processos automàtics}
+\label{sub:backend-processos}
+
+Algunes operacions s'executen automàticament, sense que cap client les demani:
+
+\begin{itemize}
+  \item \textbf{Senyals.} Quan es crea una unitat o el compte de l'administrador, un senyal crea els rols ocults de l'administrador que falten. Quan un infant o jove s'incorpora a una branca, en canvia o la deixa, un altre senyal actualitza les seves participacions en les activitats que encara no han començat; les activitats ja iniciades conserven les participacions com a registre històric. Com que els senyals s'activen en desar les dades, el resultat és el mateix tant si el canvi arriba per l'API com per qualsevol altra via.
+  \item \textbf{Ordres d'arrencada.} Cada vegada que s'inicia el backend s'apliquen les migracions pendents, es crea el compte de l'administrador si encara no existeix, es restableixen els seus rols ocults si en falta algun i es comprova la configuració del correu (apartat~\ref{sub:integracio-correu}).
+  \item \textbf{Dades de prova.} Per al desenvolupament, una ordre omple una base de dades buida amb dades fictícies (cursos, usuaris, infants i joves, rols, pressupostos i activitats), i una altra renova les activitats de prova al voltant de la data actual. Totes dues estan limitades a l'entorn de desenvolupament.
+\end{itemize}
+
+\section{Disseny dels clients}
+\label{sec:disseny-frontend}
+
+D'acord amb el criteri descrit a l'apartat~\ref{sec:disseny-visio}, els dos clients deixen les decisions al backend: validen les dades abans d'enviar-les només per evitar errors evidents, i mostren tal com arriben els missatges d'error del backend, que ja són en català. Només redacten missatges propis per a les situacions que el backend no pot comunicar, com la manca de connexió.
+
+Tots dos gestionen la sessió de la mateixa manera. Afegeixen el testimoni d'accés a cada petició i, quan aquest caduca, n'obtenen un de nou amb el testimoni de renovació i repeteixen la petició sense que l'usuari se n'adoni; si la renovació ja no és possible, tanquen la sessió. L'aplicació mòbil desa els testimonis a l'emmagatzematge segur del dispositiu, i el panell, a l'emmagatzematge local del navegador.
+
+Finalment, tots dos comparteixen la mateixa identitat visual, basada en la paleta dels plafons històrics de l'escoltisme català (marró fosc i camell, amb tons neutres càlids), que també s'aplica als correus electrònics del sistema.
+
+\subsection{Aplicació mòbil}
+\label{sub:clients-app}
+
+L'aplicació mòbil és el client dels caps. La seva navegació es defineix amb Expo Router a partir de l'estructura de fitxers: cada pantalla és un fitxer, i els grups de fitxers defineixen la navegació per pestanyes. El codi s'organitza en pantalles, components reutilitzables, ganxos (\textit{hooks}) que carreguen les dades de cada pantalla, el client de l'API, la gestió de la sessió i els valors del sistema de disseny.
+
+\paragraph{Navegació.} La figura~\ref{fig:navegacio-app} mostra l'estructura de navegació. Fins que no hi ha una sessió oberta, l'única pantalla accessible és la d'inici de sessió. Després, una barra inferior fixa permet canviar entre quatre seccions: Inici, Activitats, Unitat i Balanços. Al centre de la barra, un botó destacat obre el full d'accions, que agrupa les accions de creació, com ara crear una activitat. La pantalla d'inici mostra, en primer lloc i ben diferenciada, l'activitat que està en curs, si n'hi ha alguna, i a continuació les activitats que comencen en els deu dies següents. La pestanya d'activitats en mostra totes les properes en ordre cronològic.
+
+\begin{figure}[!tb]
+\centering
+\definecolor{principalfig}{RGB}{78,57,33}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  pant/.style={draw=encapcalat, fill=gpclara, rounded corners=2pt, minimum width=21mm, minimum height=10mm, align=center},
+  pend/.style={pant, draw=pendent, fill=white, dashed, text=pendent},
+  pas/.style={pant, fill=white, minimum width=21mm},
+  fletxa/.style={-{Stealth[length=1.8mm]}, draw=encapcalat!80!black},
+  et/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt, align=center},
+]
+  \node[pant, minimum width=17mm] (login) at (-6.7,0) {Inici de\\ sessió};
+
+  \node[pant] (inici) at (-3.4,0) {\textbf{Inici}\\[-1pt] \scriptsize en curs i properes};
+  \node[pant] (activitats) at (-1.0,0) {\textbf{Activitats}\\[-1pt] \scriptsize properes};
+  \node[pant, fill=principalfig, text=white, rounded corners=5mm] (accions) at (1.4,0) {\textbf{+}\\[-1pt] Accions};
+  \node[pend] (unitat) at (3.8,0) {\textbf{Unitat}\\[-1pt] \scriptsize [Pendent]};
+  \node[pend] (balancos) at (6.2,0) {\textbf{Balanços}\\[-1pt] \scriptsize [Pendent]};
+  \node[font=\scriptsize\bfseries, anchor=south east] (tbarra) at ([yshift=2.5mm]balancos.north east) {Barra inferior (pestanyes)};
+  \begin{scope}[on background layer]
+    \node[draw=encapcalat, rounded corners=3pt, fit=(tbarra)(inici)(balancos), inner sep=2.5mm, fill=gpclara!35] (barra) {};
+  \end{scope}
+  \draw[fletxa] (login) -- node[et, below=1mm, font=\tiny\itshape] {sessió\\ oberta} (barra.west |- login);
+
+  \node[pant, minimum width=18mm, below=10mm of accions] (full) {Full\\ d'accions};
+  \draw[fletxa] (accions) -- (full);
+  % PENDENT: pantalla de detall i edició d'activitat (caixa discontínua en taronja).
+  \node[pend, minimum width=23mm, anchor=north] (detall) at ([xshift=-3.5mm, yshift=-10mm]activitats.south) {Detall i edició\\ d'activitat \scriptsize [Pendent]};
+  \draw[fletxa, draw=pendent, dashed] (activitats.south) -- (activitats.south |- detall.north);
+  \draw[fletxa] (inici.north) -- ++(0,4.5mm) -| node[et, pos=0.25, above] {Veure totes} (activitats.north);
+
+  \node[pas] (p1) at (-3.4,-4.6) {1. Nom, descripció\\ i organitzadors};
+  \node[pas] (p2) at (-0.4,-4.6) {2. Data i hora};
+  \node[pas] (p3) at (2.6,-4.6) {3. Participants};
+  \node[pas] (p4) at (5.6,-4.6) {4. Resum};
+  \draw[fletxa] (p1) -- (p2);
+  \draw[fletxa] (p2) -- (p3);
+  \draw[fletxa] (p3) -- (p4);
+  \node[font=\scriptsize\bfseries, anchor=south west] (tcrear) at ([yshift=2.5mm]p1.north west) {Crear activitat (formulari per passos, fora de les pestanyes)};
+  \begin{scope}[on background layer]
+    \node[draw=encapcalat, rounded corners=3pt, fit=(tcrear)(p1)(p4), inner sep=2.5mm, fill=gpclara!35] (crear) {};
+  \end{scope}
+  \draw[fletxa] (full) -- (full |- crear.north);
+  \draw[fletxa] (crear.west) -- ++(-4mm,0) |- (-3.4,-1.25) node[et, pos=0.25, left] {activitat\\ creada} -- (inici.south);
+\end{tikzpicture}
+\caption{Mapa de navegació de l'aplicació mòbil. Les caixes discontínues en taronja corresponen a pantalles pendents. Font: Elaboració pròpia.}
+\label{fig:navegacio-app}
+\end{figure}
+
+\paragraph{Formularis per passos.} Les operacions que demanen moltes dades es fan amb un formulari dividit en passos, pensat per a la pantalla d'un mòbil. La creació d'una activitat consta de quatre passos: el nom, la descripció i els organitzadors; la data i l'hora; els participants; i un resum final. Cada pas mostra només els camps que li corresponen, i el botó per continuar no s'activa fins que les dades obligatòries del pas estan completes. Les dades es conserven en tornar enrere, i el resum permet revisar-les i editar qualsevol pas abans de confirmar. L'activitat es crea amb una única petició en confirmar el resum, de manera que mai no queda una activitat a mig configurar. Si el backend rebutja alguna dada, el resum mostra el missatge general a la part superior i el de cada camp a la targeta del pas que l'omple.
+
+\paragraph{Càrrega de dades.} En obrir l'aplicació es recupera la sessió desada, i la pantalla inicial es manté fins que se sap si n'hi ha una. Les dades de cada pantalla es carreguen amb ganxos específics, que les tornen a demanar cada vegada que la pantalla torna a ser visible. Mentre es carreguen, la pantalla en mostra l'estructura amb marcadors de posició i, si la càrrega falla, un missatge amb l'opció de tornar-ho a provar.
+
+\paragraph{Sistema de disseny i accessibilitat.} L'aspecte i el comportament de l'aplicació segueixen un sistema de disseny documentat, que defineix els colors, la tipografia, els espais i els components comuns (botons, camps, targetes, fulls, diàlegs i barres de passos), amb versions per al mode clar i el mode fosc. Com que els usuaris són caps sense formació tècnica, el sistema prioritza una acció principal clara per pantalla i incorpora criteris d'accessibilitat: els parells de colors de text compleixen un contrast mínim de 4,5:1, els elements tàctils fan com a mínim 44 per 44 punts, el color no és mai l'única manera de transmetre informació, tots els controls tenen una etiqueta en català per als lectors de pantalla, i l'aplicació respecta les preferències del sistema de mida del text i de reducció del moviment.
+
+\pendent{pantalles de les pestanyes Unitat i Balanços, consulta del detall, edició i eliminació d'activitats, agenda, registre de l'assistència i registre de moviments econòmics.}
+
+\subsection{Panell d'administració}
+\label{sub:clients-panell}
+
+El panell d'administració és el client de l'administrador. La navegació entre pàgines es gestiona amb React Router, i les dades del servidor, amb TanStack Query, que les manté en una memòria cau i les torna a demanar automàticament quan una operació les modifica.
+
+L'accés al panell està restringit a l'administrador: un compte que no ho és pot autenticar-se a l'API, però el panell no el deixa entrar. Un cop dins, una capçalera fixa dona accés a les tres seccions principals (cursos, infants i joves i usuaris), i des d'aquestes s'arriba a la resta de pàgines:
+
+\begin{itemize}
+  \item \textbf{Cursos.} Llistat dels cursos amb el seu estat i creació de cursos a partir de l'any d'inici. La fitxa de cada curs permet editar-lo, inclòs el canvi d'estat, o eliminar-lo; també en mostra les unitats, permet crear-ne i dona accés al pressupost del curs.
+  \item \textbf{Unitats.} La fitxa de cada unitat permet editar-la o eliminar-la, i mostra els usuaris que hi tenen rol, amb l'opció d'afegir-ne, i, en el cas de les branques, els infants i joves que hi estan assignats.
+  \item \textbf{Pressupost.} Mostra l'import global, l'assignat i el disponible, i l'import de cada unitat. Un únic panell lateral permet definir l'import global i la distribució entre unitats, marca els canvis pendents de desar i calcula l'import restant mentre s'escriu.
+  \item \textbf{Infants i joves.} Llistat, alta, edició i eliminació dels infants i joves, amb la branca assignada a cada curs.
+  \item \textbf{Usuaris.} Llistat dels comptes amb el seu estat, creació de comptes nous (que envia el correu d'activació), edició de les dades i dels rols segons l'estat del compte i reenviament de l'enllaç d'activació.
+  \item \textbf{Activació.} Pàgina pública, fora de la sessió, on el titular d'un compte nou tria la seva contrasenya (apartat~\ref{sub:backend-acces}).
+\end{itemize}
+
+Les accions que no es poden desfer, com eliminar un curs o una unitat, demanen confirmació i n'expliquen les conseqüències (per exemple, que eliminar una branca també elimina els rols i les assignacions dels seus infants i joves).
+
+\section{Integració amb serveis externs i amb l'ecosistema actual}
+\label{sec:disseny-integracio}
+
+La solució no funciona de manera aïllada: depèn d'un servei extern per enviar correus electrònics i s'ha d'encaixar amb les eines que l'agrupament ja utilitza. Aquest apartat descriu com s'integra el servei de correu i com es relaciona l'aplicació amb l'ecosistema d'eines actual.
+
+\subsection{Servei de correu electrònic}
+\label{sub:integracio-correu}
+
+El backend només envia correus relacionats amb els comptes d'usuari. Actualment, l'únic és el correu d'activació, que s'envia en crear un compte i quan l'administrador en sol·licita el reenviament. Conté l'enllaç personal d'activació i s'envia en text pla i en una versió HTML amb la mateixa identitat visual que els clients. \futur{recuperació i canvi de contrasenya per part de l'usuari, que pot reutilitzar el mateix mecanisme d'enllaç personal.}
+
+L'enviament es fa a través del servidor SMTP de Gmail, i la connexió es xifra amb STARTTLS. El compte i la clau d'aplicació de Gmail es configuren, com la resta de credencials, amb variables d'entorn. Si l'enviament falla, el compte es crea igualment i l'administrador n'és informat, de manera que pot tornar a enviar l'enllaç més endavant. \futur{obrir l'enllaç d'activació directament a l'aplicació mòbil, o oferir-ne la descàrrega si no està instal·lada, en lloc de la pàgina del panell.}
+
+Un aspecte rellevant del disseny és evitar que el desenvolupament i les proves enviïn correus a persones reals. Per aquest motiu, el projecte utilitza un únic mecanisme d'enviament per a tots els entorns, que tracta cada destinatari per separat:
+
+\begin{itemize}
+  \item Les adreces que pertanyen a dominis de proves no reben mai cap correu: el missatge només s'escriu a la sortida del backend. Es consideren dominis de proves els reservats per a documentació i proves (com \texttt{example.com} o els acabats en \texttt{.test}) i els que s'afegeixen a la configuració.
+  \item Les adreces reals reben el correu si el servei SMTP està configurat. Si no ho està, el missatge també s'escriu a la sortida del backend.
+\end{itemize}
+
+Totes les dades de prova, tant les de desenvolupament com les de les proves automatitzades, fan servir adreces de dominis de proves, de manera que cap prova no pot enviar un correu real, d'acord amb l'ús exclusiu de dades fictícies que estableix el requisit de protecció de dades. A més, en iniciar-se, el backend indica on aniran els correus d'aquell entorn, i una ordre de gestió permet comprovar les credencials del servidor SMTP i enviar un correu de prova.
+
+\pendent{adreça pública del panell d'administració, a la qual han d'apuntar els enllaços d'activació, i adreça remitent dels correus. Mentre no es defineixin, els enllaços apunten al panell de l'entorn de desenvolupament.}
+
+\subsection{Relació amb les eines actuals de l'agrupament}
+\label{sub:integracio-eines}
+
+Tal com s'ha descrit en l'anàlisi de la situació actual, l'agrupament ja utilitza diverses eines per a la seva gestió. L'aplicació no pretén substituir-les, sinó complementar-les, cobrint la gestió interna que actualment queda repartida entre fulls de càlcul i documents. Per aquest motiu, el disseny delimita què gestiona l'aplicació i què continua gestionant cada eina:
+
+\begin{itemize}
+  \item \textbf{Àrea Famílies.} Continua sent l'espai de referència per a la informació i la documentació dels infants, joves i famílies. L'aplicació només desa les dades mínimes que necessita per organitzar l'agrupament: el nom, els cognoms i l'any de naixement de cada infant o jove, i la seva branca a cada curs. \futur{importar aquestes dades des de l'Àrea Famílies per evitar haver-les d'introduir manualment.}
+  \item \textbf{ComptaCau.} Continua sent l'eina de la comptabilitat de l'agrupament. L'aplicació se centra en el pressupost intern del curs i la seva distribució entre unitats. \pendent{registre de moviments i seguiment dels balanços per activitat i per unitat.}
+  \item \textbf{Google Drive.} Continua sent l'espai d'arxiu de la documentació de l'agrupament. \futur{transferència a Google Drive de la documentació generada per l'aplicació. Les dades de l'aplicació es mantindrien a la seva pròpia base de dades, i Drive només en rebria còpies, de manera que un error en la transferència no en provocaria la pèrdua.}
+  \item \textbf{Calendari.} Les activitats i la seva agenda es gestionen dins de l'aplicació, sense dependre de cap servei de calendari extern.
+\end{itemize}
+
+La resta d'ampliacions identificades a l'abast del projecte, com la integració amb Google Forms per fer el seguiment de les respostes de les famílies o el reconeixement automàtic de les dades dels justificants, també es consideren extensions futures. S'hi podrien incorporar com a noves aplicacions del backend o com a integracions addicionals, seguint l'estructura descrita en aquest capítol.

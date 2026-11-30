@@ -1,0 +1,51 @@
+\chapter{Introducció i contextualització}
+
+El projecte "Aplicació per a la gestió d'un Agrupament Escolta i Guia" es duu a terme dins del Treball Final de Grau (TFG) del Grau en Enginyeria Informàtica, amb especialitat en Enginyeria del Software, realitzat a la Facultat d'Informàtica de Barcelona (FIB) de la Universitat Politècnica de Catalunya (UPC) i dirigit pel Raúl López Sánchez.
+
+\section{Context}
+
+L'escoltisme i el guiatge són un moviment educatiu que es dirigeix principalment a infants i joves. Aquest moviment es basa en l'aprenentatge per experiència, participació i treball en grup. A Catalunya, aquest moviment es desenvolupa a través de diferents entitats i agrupaments. Entre aquestes entitats es troba Minyons Escoltes i Guies de Catalunya (MEG). MEG és una associació educativa de base voluntària i d'acció comunitària. La missió de MEG és educar infants i joves mitjançant el mètode escolta i guia \cite{meg-missio-visio-valors}.
+
+L'activitat educativa es desenvolupa principalment als agrupaments escoltes i guies, també coneguts habitualment com a caus. Cada agrupament és una unitat organitzativa local que està formada pels infants i joves que hi participen i pels caps voluntaris que els acompanyen. Els participants es divideixen en diferents grups segons la seva edat. Aquests grups s'anomenen branques. Les branques ajuden a adaptar les activitats i la proposta educativa a les diferents etapes de desenvolupament \cite{meg-agrupaments}.
+
+Al llarg del curs, els agrupaments combinen les trobades habituals al cau amb altres activitats com sortides, excursions, campaments i projectes de diversa naturalesa. La preparació d'aquestes activitats implica organitzar els participants, planificar els aspectes logístics i preparar els materials i la documentació necessària. En el cas de les sortides i els campaments, aquestes tasques poden incloure també la gestió del transport, l'allotjament, l'alimentació, les autoritzacions i altres tràmits \cite{meg-dossier-campaments}.
+
+La feina dels caps no es limita només a l'activitat educativa. També tenen responsabilitats relacionades amb l'organització i la gestió de l'agrupament. Aquestes responsabilitats inclouen la gestió dels infants i joves, el control de l'assistència, les inscripcions, els pagaments i la gestió econòmica. Aquestes responsabilitats es distribueixen entre els membres de l'equip de caps segons l'organització interna de cada agrupament. Algunes persones assumeixen funcions específiques com coordinació, secretaria, administració o gestió econòmica \cite{meg-agrupaments}.
+
+Com a conseqüència d'aquesta activitat, al llarg del curs es genera i es manté informació relacionada amb les activitats, els participants, l'assistència i la gestió administrativa i econòmica de l'agrupament. Aquesta realitat és el context en què es desenvolupa el present projecte.
+
+\section{Problema a resoldre}
+
+La gestió d'un agrupament implica treballar simultàniament amb informació de diferents àmbits. Una mateixa activitat pot tenir associats participants, registres d'assistència, pagaments, despeses i documentació. A aquestes tasques poden ser responsables diferents membres de l'equip de caps.
+
+Aquesta situació pot dificultar la consulta conjunta de la informació i la relació entre les dades que formen part d'un mateix procés. La necessitat de mantenir aquesta informació relacionada i de facilitar-ne el seguiment és el principal problema que aborda el projecte.
+
+A aquesta gestió interna s'afegeixen obligacions administratives derivades de la relació dels agrupaments amb altres agents. En particular, la participació en convocatòries de subvencions i altres mecanismes de suport públic pot requerir la presentació de documentació administrativa i econòmica relacionada amb les activitats desenvolupades. La Mesura de Govern de Caus i Esplais 2025-2027 de l'Ajuntament de Barcelona, per exemple, preveu l'acompanyament tècnic de les entitats en la tramitació de sol·licituds, reformulacions i justificacions de subvencions \cite{ajuntament-bcn-caus-esplais}. De manera similar, les convocatòries de subvencions de la Generalitat de Catalunya adreçades a entitats d'educació en el lleure poden requerir memòries, pressupostos, relacions de despeses, ingressos i altra documentació acreditativa \cite{gencat-subvencions-lleure-2026}.
+
+En aquest context, el projecte proposa una solució que permet centralitzar i relacionar la informació generada durant la gestió de les activitats. Aquesta solució facilita el seguiment i el posterior ús en les tasques administratives i de justificació.
+
+Per facilitar la comprensió del projecte, a continuació es defineixen alguns dels conceptes propis de l'àmbit de l'escoltisme i el guiatge que s'utilitzen al llarg del document.
+
+\textbf{Agrupament escolta i guia:} És la unitat organitzativa local on es desenvolupa l'activitat escolta i guia. Aquesta unitat està formada pels infants i joves que hi participen i pels caps que ofereixen l'acompanyament educatiu i les tasques necessàries per al funcionament de l'agrupament \cite{meg-agrupaments}.
+
+\textbf{Cau:} És la denominació habitual amb què es coneix un agrupament escolta i guia o, segons el context, l'espai físic on aquest desenvolupa part de la seva activitat. En aquest document el terme \textit{cau} s'utilitza principalment com a sinònim d'agrupament.
+
+\textbf{Cap:} És la persona voluntària que realitza la tasca educativa amb els infants i joves dins de l'agrupament i que també ajuda a organitzar, coordinar i gestionar les coses necessàries per al seu funcionament \cite{meg-agrupaments}.
+
+\textbf{Branca:} És el grup d'infants i joves d'un agrupament que es divideix segons una etapa d'edat determinada. Les branques permeten adaptar la proposta educativa i les activitats a les característiques pròpies de cada etapa \cite{meg-agrupaments}.
+
+\textbf{Consell d'Agrupament:} És l'espai on els caps de l'agrupament es reuneixen per prendre decisions, es coordina el seu funcionament general i es decideixen coses relacionades amb el projecte i l'activitat de l'agrupament \cite{meg-agrupaments}.
+
+\textbf{Projecte educatiu:} És el marc que guia l'acció educativa de l'agrupament i defineix els objectius i criteris que orienten la seva activitat amb els infants i joves \cite{meg-agrupaments}.
+
+\textbf{Voluntariat:} És la participació no remunerada de persones que dediquen part del seu temps al projecte escolta i guia. En els agrupaments, és la base de la tasca que realitzen els caps i altres persones que prenen responsabilitats dins de l'organització \cite{meg-missio-visio-valors}.
+
+\section{Parts interessades}
+
+\textbf{Caps:} Són els principals usuaris de l'aplicació i els responsables de dur a terme les tasques educatives, administratives i organitzatives de l'agrupament.
+
+\textbf{Infants i joves:} Són els destinataris principals de l'activitat educativa. Tot i que no són usuaris directes de l'aplicació, part de la informació gestionada pel sistema està relacionada amb la seva participació en les activitats i l'assistència.
+
+\textbf{Famílies:} Estan relacionades amb processos com les inscripcions, les autoritzacions i els pagaments, però no són usuaris directes de l'aplicació en l'abast inicial del projecte.
+
+\textbf{Minyons Escoltes i Guies de Catalunya (MEG):} És l'entitat en què s'emmarca l'activitat dels agrupaments objecte del projecte. Tot i que l'aplicació es desenvolupa inicialment per a la gestió d'un únic agrupament, una futura extensió podria permetre la seva utilització en diversos agrupaments de l'entitat.

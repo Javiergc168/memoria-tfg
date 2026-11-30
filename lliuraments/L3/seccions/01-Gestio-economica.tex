@@ -1,0 +1,456 @@
+\chapter{Gestió econòmica}
+
+En aquest capítol es mostra la estimació econòmica del projecte i del desenvolupament del projecte.
+
+El pressupost es fa amb les tasques i dedicacions definides en la planificació del projecte i inclou els costos de personal i els costos genèrics del desenvolupament del projecte.
+
+També es tenen en compte les contingències i els possibles imprevistos que poden afectar el cost final del projecte i el cost del desenvolupament.
+
+Finalment, es crea un mecanisme de control que permet comparar els costos estimats amb els costos reals durant el desenvolupament del TFG i el cost del projecte.
+
+\section{Costos de personal per activitat}
+
+Per calcular el cost de personal del projecte, s’han definit rols diferents. Els rols es relacionen amb les funcions principals del TFG: cap de projecte, dissenyador UX/UI, analista de software, desenvolupador i tester. Tot i que el projecte és fet per una sola persona, aquesta distinció ajuda a assignar un cost a cada activitat. El cost es basa en el perfil professional que representa les tasques realitzades.
+
+Per estimar el preu de cada rol, s’han usat salaris bruts mitjans que mostra Indeed per Espanya l'any 2026 \cite{indeed-gestor-projectes,indeed-ux-ui,indeed-analista-funcional,indeed-desarrollador-software,indeed-tester}. El cost horari brut es calcula amb una jornada anual de 1.800 hores.
+
+Per obtenir el cost real que una empresa hauria de pagar, s’han afegit les cotitzacions a càrrec de l'empresa que cobreixen la Seguretat Social. En l'any 2026, aquestes cotitzacions inclouen contingències comunes (23,60\%), l'atur (5,50\%), el Fons de Garantia Salarial (0,20\%), la formació professional (0,60\%) i el Mecanisme d'Equitat Intergeneracional (0,75\%). A més, s’afegeix un 1,50\% que cobreix contingències per accidents de treball i malalties professionals, per a activitats de programació, consultoria i altres treballs relacionats amb la informàtica (CNAE 62) \cite{seguridad-social-cotizacion-2026,boe-tarifa-primas-2026}. Per això, s'aplica un increment del 32,15\% sobre el cost salarial brut. Aquest increment dóna el cost horari amb Seguretat Social.
+
+
+\begin{table}[htbp]
+    \centering
+    \rowcolors{2}{white}{white}
+    \begin{tabular}{|>{\columncolor{gpclara}}l|c|c|}
+        \hline
+        \rowcolor{encapcalat}
+        \textbf{\textcolor{white}{Rol}} &
+        \textbf{\textcolor{white}{Preu/hora brut}} &
+        \textbf{\textcolor{white}{Preu/hora amb SS}} \\
+        \hline
+        Cap de projecte & 22,30\,€ & 29,47\,€ \\
+        \hline
+        Dissenyador UX/UI & 15,13\,€ & 20,00\,€ \\
+        \hline
+        Analista software & 20,60\,€ & 27,23\,€ \\
+        \hline
+        Desenvolupador & 17,98\,€ & 23,76\,€ \\
+        \hline
+        Tester & 16,54\,€ & 21,85\,€ \\
+        \hline
+    \end{tabular}
+    \caption{Preus per hora dels rols del projecte. Elaboració pròpia a partir de les estadístiques salarials d'Indeed \cite{indeed-gestor-projectes,indeed-ux-ui,indeed-analista-funcional,indeed-desarrollador-software,indeed-tester}.}
+    \label{tab:cost-personal-rol}
+\end{table}
+
+\section{Costos per tasca del projecte i CPA total}
+
+Des de les hores que es preveuen en el pla del projecte, es calcula el cost de la persona que treballa en cada tasca. Tot i que el projecte el fa una sola persona, les hores es reparteixen entre els diferents rols professionals que s'han definit abans, segons el tipus de feina que es realitzi. El cost de cada tasca es troba multiplicant les hores que es dediquen a cada rol pel seu preu per hora, inclòs la Seguretat Social. El cost total del projecte, conegut com a CPA, és el sumatori dels costos de totes les tasques.
+
+
+
+\begin{longtable}{|>{\raggedright\arraybackslash}m{3.50cm}|>{\centering\arraybackslash}m{2.00cm}|>{\centering\arraybackslash}m{1.00cm}|>{\centering\arraybackslash}m{1.00cm}|>{\centering\arraybackslash}m{1.00cm}|>{\centering\arraybackslash}m{1.00cm}|>{\centering\arraybackslash}m{1.00cm}|>{\centering\arraybackslash}m{2.00cm}|}
+
+\hline
+\rowcolor{encapcalat}
+\textbf{Tasca} &
+\textbf{Càrrega de treball [hores]} &
+\multicolumn{5}{c|}{\textbf{Desglossament [hores]}} &
+\textbf{Cost [€]} \\
+\cline{3-7}
+\rowcolor{encapcalat}
+& & \textbf{CP} & \textbf{UI} & \textbf{AS} & \textbf{D} & \textbf{T} & \\
+\hline
+\endfirsthead
+
+\hline
+\rowcolor{encapcalat}
+\textbf{Tasca} &
+\textbf{Càrrega de treball [hores]} &
+\multicolumn{5}{c|}{\textbf{Desglossament [hores]}} &
+\textbf{Cost [€]} \\
+\cline{3-7}
+\rowcolor{encapcalat}
+& & \textbf{CP} & \textbf{UI} & \textbf{AS} & \textbf{D} & \textbf{T} & \\
+\hline
+\endhead
+
+% Gestió del projecte
+\rowcolor{gpclara}
+\textbf{GP1} -- Contextualització i abast &
+25 & 15 & 0 & 10 & 0 & 0 & 714,35 \\
+\hline
+
+\rowcolor{gpclara}
+\textbf{GP2} -- Planificació temporal &
+15 & 11 & 0 & 4 & 0 & 0 & 433,09 \\
+\hline
+
+\rowcolor{gpclara}
+\textbf{GP3} -- Pressupost i sostenibilitat &
+12 & 8 & 0 & 4 & 0 & 0 & 344,68 \\
+\hline
+
+\rowcolor{gpclara}
+\textbf{GP4} -- Integració del document final &
+18 & 10 & 2 & 6 & 0 & 0 & 498,08 \\
+\hline
+
+% Inception
+\rowcolor{iclara}
+\textbf{I1} -- Especificació dels requeriments &
+15 & 3 & 0 & 12 & 0 & 0 & 415,17 \\
+\hline
+
+\rowcolor{iclara}
+\textbf{I2} -- Preparació de l'entorn de desenvolupament &
+10 & 2 & 0 & 8 & 0 & 0 & 276,78 \\
+\hline
+
+\rowcolor{iclara}
+\textbf{I3} -- Disseny de les interfícies &
+15 & 1 & 12 & 2 & 0 & 0 & 323,93 \\
+\hline
+
+\rowcolor{iclara}
+\textbf{I4} -- Disseny de la base de dades &
+15 & 2 & 1 & 12 & 0 & 0 & 405,70 \\
+\hline
+
+% Configuració i control d'accés
+\rowcolor{dcclara}
+\textbf{ACC1} -- Gestió d'usuaris i autenticació &
+15 & 1 & 0 & 3 & 8 & 3 & 366,79 \\
+\hline
+
+\rowcolor{dcclara}
+\textbf{ACC2} -- Gestió de cursos i estructura organitzativa &
+20 & 2 & 0 & 4 & 11 & 3 & 494,77 \\
+\hline
+
+\rowcolor{dcclara}
+\textbf{ACC3} -- Gestió de permisos d'accés &
+15 & 1 & 0 & 3 & 7 & 4 & 364,88 \\
+\hline
+
+% Gestió de membres
+\rowcolor{perclara}
+\textbf{PER1} -- Gestió d'infants i joves &
+15 & 1 & 0 & 3 & 8 & 3 & 366,79 \\
+\hline
+
+% Gestió d'activitats
+\rowcolor{actclara}
+\textbf{ACT1} -- Creació i configuració d'activitats &
+25 & 1 & 0 & 4 & 16 & 4 & 605,95 \\
+\hline
+
+\rowcolor{actclara}
+\textbf{ACT2} -- Gestió de campaments &
+20 & 1 & 0 & 3 & 13 & 3 & 485,59 \\
+\hline
+
+\rowcolor{actclara}
+\textbf{ACT3} -- Agenda d'activitats &
+15 & 1 & 2 & 2 & 8 & 2 & 357,71 \\
+\hline
+
+\rowcolor{actclara}
+\textbf{ACT4} -- Gestió de participants &
+20 & 1 & 0 & 3 & 13 & 3 & 485,59 \\
+\hline
+
+\rowcolor{actclara}
+\textbf{ACT5} -- Control d'assistència &
+15 & 1 & 0 & 2 & 8 & 4 & 361,41 \\
+\hline
+
+% Gestió econòmica
+\rowcolor{ecoclara}
+\textbf{ECO1} -- Configuració de pressupostos &
+15 & 2 & 0 & 5 & 6 & 2 & 381,35 \\
+\hline
+
+\rowcolor{ecoclara}
+\textbf{ECO2} -- Registre d'ingressos i pagaments &
+25 & 1 & 0 & 3 & 17 & 4 & 602,48 \\
+\hline
+
+\rowcolor{ecoclara}
+\textbf{ECO3} -- Registre de despeses &
+25 & 1 & 0 & 3 & 17 & 4 & 602,48 \\
+\hline
+
+\rowcolor{ecoclara}
+\textbf{ECO4} -- Gestió de justificants &
+15 & 1 & 0 & 2 & 8 & 4 & 361,41 \\
+\hline
+
+\rowcolor{ecoclara}
+\textbf{ECO5} -- Consulta de balanços econòmics &
+20 & 2 & 0 & 6 & 9 & 3 & 501,71 \\
+\hline
+
+% Consulta i informes econòmics
+\rowcolor{infclara}
+\textbf{INF1} -- Consulta i elaboració d'informació econòmica &
+20 & 3 & 0 & 7 & 7 & 3 & 510,89 \\
+\hline
+
+% Integració amb serveis externs
+\rowcolor{intclara}
+\textbf{INT1} -- Integració amb Google Drive &
+25 & 2 & 0 & 5 & 14 & 4 & 615,13 \\
+\hline
+
+\rowcolor{intclara}
+\textbf{INT2} -- Tancament del curs &
+10 & 2 & 0 & 2 & 5 & 1 & 254,05 \\
+\hline
+
+% Documentació i comunicació
+\rowcolor{dcclara}
+\textbf{DC1} -- Seguiment del projecte &
+20 & 16 & 0 & 4 & 0 & 0 & 580,44 \\
+\hline
+
+\rowcolor{dcclara}
+\textbf{DC2} -- Elaboració de la documentació &
+40 & 20 & 2 & 18 & 0 & 0 & 1.119,54 \\
+\hline
+
+\rowcolor{dcclara}
+\textbf{DC3} -- Reunions de seguiment &
+10 & 9 & 0 & 1 & 0 & 0 & 292,46 \\
+\hline
+
+\rowcolor{dcclara}
+\textbf{DC4} -- Preparació de la defensa del TFG &
+30 & 16 & 12 & 2 & 0 & 0 & 765,98 \\
+\hline
+
+% Total
+\rowcolor{encapcalat}
+\textbf{TOTAL DEL PROJECTE} &
+\textbf{540} &
+\textbf{137} &
+\textbf{31} &
+\textbf{143} &
+\textbf{175} &
+\textbf{54} &
+\textbf{13.889,18} \\
+\hline
+
+\caption{Desglossament de la càrrega de treball i cost del projecte per rol. Font: Elaboració pròpia.}
+\label{tab:cost-tasca-cpa} \\
+
+\end{longtable}
+
+\section{Costos genèrics}
+
+Els costos genèrics corresponen als recursos materials, serveis i eines necessaris per dur a terme el desenvolupament del projecte que no estan directament relacionats amb les hores de treball dels diferents rols definits anteriorment. En aquest cas, es consideren els recursos informàtics, els serveis de subministrament i l'espai físic utilitzats durant el desenvolupament del TFG.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|>{\raggedright\arraybackslash}p{10cm}|>{\centering\arraybackslash}p{4cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Recurs} & \textbf{Cost imputable [€]} \\
+\hline
+\rowcolor{gpclara}
+Ordinador portàtil Dell Precision 5560 & 0 \\
+\hline
+\rowcolor{gpclara}
+Consum elèctric & 8,75 \\
+\hline
+\rowcolor{gpclara}
+Connexió a Internet & 98,90 \\
+\hline
+\rowcolor{gpclara}
+Visual Studio Code & 0 \\
+\hline
+\rowcolor{gpclara}
+GitHub & 0 \\
+\hline
+\rowcolor{gpclara}
+GitHub Copilot Education & 0 \\
+\hline
+\rowcolor{gpclara}
+Trello & 0 \\
+\hline
+\rowcolor{gpclara}
+Espai físic de treball & 0 \\
+\hline
+\rowcolor{encapcalat}
+\textbf{TOTAL} & \textbf{107,65} \\
+\hline
+\end{tabular}
+\caption{Costos genèrics imputables al projecte. Font: Elaboració pròpia a partir de \cite{notebookcheck5560}, \cite{electricitat2026} i \cite{o2fibra2026}.}
+\label{tab:costos-generics}
+\end{table}
+
+El cost imputable de l'ordinador és 0 euros, perquè el Dell Precision 5560 té més de quatre anys d'antiguitat. Aquest equip ja està amortitzat abans de l'inici del projecte. Per això, el cost del hardware no és una inversió addicional per al TFG.
+
+Per calcular el cost elèctric, s'ha emprat un consum mitjà de 60 watts per hora. Aquesta dada prové de Notebookcheck \cite{notebookcheck5560}. Amb 540 hores de treball, el consum total del projecte és de 32.4 quilowatts-hora. Amb un preu aproximat de 0.27 euros per quilowatt-hora, el cost imputable és de 8.75 euros.
+
+Pel que fa a la connexió a Internet, la tarifa de fibra de tres-cents megabits per segon d'O2 és la nostra referència. Aquesta tarifa costa 23 euros mensuals \cite{o2fibra2026}. Amb una durada aproximada de 4.3 mesos, el cost imputable és de 98.9 euros. Aquest cost es compta perquè la connexió a Internet és imprescindible per al projecte i per als serveis que s'utilitzen.
+
+Les eines de programari que s'han utilitzat, com Visual Studio Code, GitHub, Trello i GitHub Copilot Education, no tenen cost directe. S'utilitzen amb plans gratuïts o educatius. De la mateixa manera, l'espai de treball no costa res més, perquè es fa servir l'espai habitual del domicili.
+
+En conseqüència, els costos genèrics imputables al projecte sumen 107.65€, corresponents al consum elèctric i a la connexió a Internet.
+
+\section{Contingències}
+
+Les contingències són extras que es preveuen per fer front a problemes que poden aparèixer durant l’execució d’un projecte. Segons el mètode que s’ha aplicat en projectes anteriors, es calcula un 15\% sobre el total dels costos de personal per activitat i els costos generals.
+
+En aquest cas, els costos de personal per activitat són de 13.889,18 euros i els costos generals són de 107,65 euros. La suma d’aquests dos valors és de 13.889,18 euros. Aquesta quantitat és la que s’utilitza per calcular la contingència. Al 15\% d’aquesta quantitat li correspon un import de 2.099,52 euros.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{|>{\raggedright\arraybackslash}p{8.5cm}|>{\centering\arraybackslash}p{4.0cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Concepte} & \textbf{Cost [€]} \\
+\hline
+\rowcolor{gpclara}
+Costos de personal per activitat (CPA) & 13.889,18 \\
+\hline
+\rowcolor{ecoclara}
+Costos genèrics (CG) & 107,65 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{TOTAL} & \textbf{13.996,83} \\
+\hline
+\rowcolor{perclara}
+\textbf{Contingències (15\%)} & \textbf{2.099,52} \\
+\hline
+\end{tabular}
+\caption{Cost de les contingències del projecte. Font: Elaboració pròpia.}
+\label{tab:contingencies}
+\end{table}
+
+\section{Imprevistos}
+
+A més dels costos de contingències, s'ha de tenir en compte l'impacte econòmic que poden tenir alguns imprevistos durant la seva execució. L'objectiu aquí no és afegir aquestes desviacions al pressupost principal, sinó calcular quin cost podrien tenir si s’arribessin a produir.
+
+Per a cada un d’aquests riscos s’ha calculat el nombre d’hores addicionals que podria demandar cada càrrec del projecte.
+
+A partir d’aquestes hores es fa un càlcul del cost estimat de cada imprevist. Aquest cost es calcula multiplicant les hores addicionals que es necessiten per a cada rol pel seu cost horari, inclòs Seguretat Social. Aquest darrer valor es troba al punt 6.1. Així es determina el cost que tindria cada desviació si es materialitzés del tot.
+
+Finalment, aquest cost es modifica segons la probabilitat que cada risc es produeixi. El cost final de cada imprevist s’obté multiplicant el cost estimat per la probabilitat de que passi. Aquest valor ajuda a incloure en el pressupost una estimació més realista de les possibles desviacions. No es vol suposar que totes es produiran, però sí tenir una idea clara de què podria passar.
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{|p{3.5cm}|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Risc} & \textbf{Prob.} & \textbf{CP} & \textbf{AS} & \textbf{D} & \textbf{T} & \textbf{Cost [€]} & \textbf{Definitiu [€]} \\
+\hline
+
+\rowcolor{gpclara}
+Manca d'experiència amb les eines i tecnologies de desenvolupament
+& 75\% & & 5 h & 20 h & 5 h & 720,60 & 540,45 \\
+\hline
+
+\rowcolor{ecoclara}
+Dependència de serveis externs i dificultats d'integració
+& 50\% & 4 h & 8 h & 8 h & & 525,80 & 262,90 \\
+\hline
+
+\rowcolor{perclara}
+Complexitat tècnica superior a l'estimada
+& 50\% & & 10 h & 15 h & 5 h & 737,95 & 368,98 \\
+\hline
+
+\rowcolor{actclara}
+Dificultats o retards en la validació de l'aplicació amb les persones usuàries
+& 50\% & & 2 h & 4 h & 4 h & 236,90 & 118,45 \\
+\hline
+
+\rowcolor{gpfosca}
+\textbf{TOTAL} & & \textbf{4 h} & \textbf{25 h} & \textbf{47 h} & \textbf{14 h} & \textbf{2.221,25} & \textbf{1.290,78} \\
+\hline
+
+\end{tabular}
+
+\caption{Estimació de l'impacte econòmic dels imprevistos. Font: Elaboració pròpia.}
+\label{tab:imprevistos}
+
+\end{table}
+
+\newpage
+
+
+\section{Cost total}
+
+A partir dels costos calculats en els apartats anteriors, es pot obtenir el cost total estimat del projecte. Aquest es compon dels costos de personal per activitat, els costos genèrics, les contingències i l'impacte econòmic esperat dels imprevistos identificats.
+
+\begin{table}[htbp]
+\centering
+
+\begin{tabular}{|>{\raggedright\arraybackslash}p{9.0cm}|>{\centering\arraybackslash}p{4.0cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Concepte} & \textbf{Cost [€]} \\
+\hline
+
+\rowcolor{gpclara}
+Costos de personal per activitat (CPA) & 13.889,18 \\
+\hline
+
+\rowcolor{ecoclara}
+Costos genèrics (CG) & 107,65 \\
+\hline
+
+\rowcolor{perclara}
+Contingències & 2.099,52 \\
+\hline
+
+\rowcolor{actclara}
+Imprevistos & 1.290,78 \\
+\hline
+
+\rowcolor{encapcalat}
+\textbf{COST TOTAL DEL PROJECTE} & \textbf{17.387,13} \\
+\hline
+
+\end{tabular}
+
+\caption{Cost total estimat del projecte. Font: Elaboració pròpia.}
+\label{tab:cost-total}
+
+\end{table}
+
+\section{Control de gestió}
+
+Les estimacions realitzades durant la planificació poden diferir de la càrrega de treball i dels costos reals del projecte. Per aquest motiu, es proposa un mecanisme de control que permeti fer un seguiment de les desviacions entre el pressupost estimat i l'execució real del projecte.
+
+El control es realitzarà a partir del seguiment de les tasques mitjançant Trello. Un cop finalitzada cada tasca, es registraran les hores que realment ha requerit cada rol. Aquestes dades es compararan amb les hores estimades i s’utilitzaran per calcular el cost de personal per activitat.
+
+A partir de les hores reals es calcularà el cost real de cada tasca, multiplicant les hores dedicades per cada rol pel seu cost horari amb Seguretat Social. La diferència entre aquest cost i el cost estimat permetrà obtenir la desviació econòmica de cada tasca:
+
+\[
+\text{Desviació de cost} =
+\text{Cost real} - \text{Cost estimat}
+\]
+
+A més de la desviació absoluta en euros, es calcularà la desviació percentual respecte del cost estimat:
+
+\[
+\text{Desviació percentual} =
+\frac{\text{Cost real} - \text{Cost estimat}}
+{\text{Cost estimat}}\times100
+\]
+
+Aquests dos indicadors ajudaran a veure tant el valor de la desviació com la seva grandària en relació amb el pressupost. Si el resultat és positiu, vol dir que el cost real ha estat més alt que el previst. Si és negatiu, significa que el cost real ha estat més baix que l'estimació.
+
+Finalment, sumant totes les desviacions de cada tasca es podrà calcular la desviació econòmica total del projecte.
+
+\[
+\text{Desviació global} =
+\sum_{i=1}^{n}\text{Desviació de cost}_i
+\]
+
+D'aquesta manera, el seguiment no es limitarà a comprovar si el projecte s'ajusta al pressupost final. El seguiment també detectarà les desviacions mentre avança el desenvolupament. Quan aparegui una desviació positiva important, el seguiment podrà analitzar quines tasques han provocat la desviació i valorar l'ús de la partida de contingències definida anteriorment.
+
+El control es centrarà principalment en els costos de personal per activitat, perquè els costos de personal són la partida més significativa del pressupost i poden variar segons les hores reals de desenvolupament. Els costos genèrics es mantindran separats del seguiment de les hores, ja que els costos genèrics corresponen principalment a despeses fixes o estimades proporcionalment.

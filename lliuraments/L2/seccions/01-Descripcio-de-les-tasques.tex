@@ -1,0 +1,143 @@
+\chapter{Planificació temporal}
+
+\section{Descripció de les tasques}
+
+Les tasques del projecte es dividiran en tres grans blocs: gestió del projecte, desenvolupament de l'aplicació i documentació i comunicació.
+
+\subsection{Gestió del projecte}
+
+\subsubsection{GP1 -- Contextualització i abast}
+
+Es definirà el problema que es vol abordar, es contextualitzarà la situació actual i es concretarà l'abast del projecte. \textbf{Durada: 25 hores.} No té dependències prèvies.
+
+\subsubsection{GP2 -- Planificació temporal}
+
+Es definirà la planificació temporal del projecte, identificant les tasques, les seves dependències i la càrrega de treball estimada. \textbf{Durada: 15 hores.} Depèn de GP1.
+
+\subsubsection{GP3 -- Pressupost i sostenibilitat}
+
+Es realitzarà l'estimació dels recursos necessaris per al desenvolupament del projecte, així com dels costos associats i els aspectes relacionats amb la seva sostenibilitat. \textbf{Durada: 12 hores.} Depèn de GP2.
+
+\subsubsection{GP4 -- Integració del document final}
+
+S'integraran els diferents resultats i lliurables del projecte en el document final del TFG i es revisarà la coherència global de la documentació. \textbf{Durada: 18 hores.} Depèn de GP3.
+
+\subsection{Desenvolupament de l'aplicació}
+
+El desenvolupament de l'aplicació es dividirà en una fase inicial de disseny i especificació i en diferents grups funcionals. Les tasques de desenvolupament inclouran tant la implementació de les funcionalitats com les proves necessàries per verificar-ne el correcte funcionament. Les hores estimades per a cada tasca inclouran tant el temps de desenvolupament com el de proves.
+
+\subsubsection{Inception}
+
+\subsubsection{I1 -- Especificació dels requeriments}
+
+Es revisaran i concretaran els requeriments funcionals i no funcionals de l'aplicació, detallant les funcionalitats principals relacionades amb la gestió d'activitats, l'estructura organitzativa, els permisos i la gestió econòmica. \textbf{Durada: 15 hores.} Depèn de GP4.
+
+\subsubsection{I2 -- Preparació de l'entorn de desenvolupament}
+
+Es configurarà l'entorn necessari per al desenvolupament de l'aplicació, incloent-hi les eines de programació, les dependències del projecte, el sistema de control de versions i els serveis necessaris per executar i provar la solució. \textbf{Durada: 10 hores.} Depèn de I1.
+
+\subsubsection{I3 -- Disseny de les interfícies}
+
+Es dissenyaran les principals interfícies de l'aplicació, definint l'estructura de les pantalles, els components d'interacció i la navegació entre les funcionalitats de gestió d'activitats, participants i moviments econòmics. \textbf{Durada: 15 hores.} Depèn de I1.
+
+\subsubsection{I4 -- Disseny de la base de dades}
+
+Es definirà el model de dades de l'aplicació, identificant les principals entitats, els seus atributs i les relacions entre elles, especialment pel que fa a les activitats, els àmbits organitzatius, els permisos i els moviments econòmics. \textbf{Durada: 15 hores.} Depèn de I1.
+
+\subsubsection{Configuració i control d'accés}
+
+\subsubsection{ACC1 -- Gestió d'usuaris i autenticació}
+
+S'implementarà la gestió dels usuaris de l'aplicació i els mecanismes d'autenticació necessaris per controlar l'accés al sistema. \textbf{Durada: 15 hores.} Depèn de I2 i I4.
+
+\subsubsection{ACC2 -- Gestió de cursos i estructura organitzativa}
+
+S'implementarà la creació, consulta, modificació i tancament dels cursos, així com la creació, consulta, modificació i eliminació dels àmbits organitzatius i l'assignació de rols als usuaris. \textbf{Durada: 20 hores.} Depèn de ACC1 i I4.
+
+\subsubsection{ACC3 -- Gestió de permisos d'accés}
+
+S'implementaran els mecanismes d'autorització perquè cada usuari pugui consultar i modificar les dades dels àmbits organitzatius que tingui assignats. \textbf{Durada: 15 hores.} Depèn de ACC2.
+
+\subsubsection{Gestió de membres}
+
+\subsubsection{PER1 -- Gestió d'infants i joves}
+
+S'implementarà el registre, la consulta i la modificació de les dades dels infants i joves de l'agrupament, permetent organitzar-los segons la branca a la qual pertanyen. \textbf{Durada: 15 hores.} Depèn de ACC2 i I4.
+
+\subsubsection{Gestió d'activitats}
+
+\subsubsection{ACT1 -- Creació i configuració d'activitats}
+
+S'implementarà la creació, consulta, modificació i eliminació de les activitats, incloent-hi les dades necessàries per a la seva organització i la vinculació amb els àmbits corresponents. \textbf{Durada: 25 hores.} Depèn de PER1, ACC3, I3 i I4.
+
+\subsubsection{ACT2 -- Gestió de campaments}
+
+S'implementarà la gestió dels campaments com a tipus especial d'activitat, incloent-hi la seva informació específica, els participants i la vinculació dels moviments econòmics associats. \textbf{Durada: 20 hores.} Depèn de ACT1.
+
+\subsubsection{ACT3 -- Agenda d'activitats}
+
+S'implementarà una vista cronològica que permeti consultar les activitats passades i futures i accedir al detall de cadascuna per gestionar-ne la informació. \textbf{Durada: 15 hores.} Depèn de ACT1.
+
+\subsubsection{ACT4 -- Gestió de participants}
+
+S'implementarà l'assignació automàtica dels infants i joves i caps pertanyents a les branques vinculades a l'activitat, aixi com la possibilitat d'afegir-hi o eliminar-ne individualment.\textbf{Durada: 20 hores.} Depèn de ACT1 i PER1.
+
+\subsubsection{ACT5 — Control d'assistència}
+
+S'implementarà el registre i la consulta de l'assistència dels infants, joves i caps participants en cada activitat. \textbf{Durada: 15 hores.} Depèn de ACT4.
+
+\subsubsection{Gestió econòmica}
+
+\subsubsection{ECO1 -- Configuració de pressupostos}
+
+S'implementarà el registre, la consulta i la modificació dels pressupostos definits prèviament per al curs, associant les quantitats previstes als àmbits econòmics corresponents. \textbf{Durada: 15 hores.} Depèn de ACC2.
+
+\subsubsection{ECO2 -- Registre d'ingressos i pagaments}
+
+S'implementarà el registre, la consulta, la modificació i l'eliminació d'ingressos vinculats a activitats o àmbits generals, incloent-hi els pagaments dels participants quan correspongui. \textbf{Durada: 25 hores.} Depèn de ECO1, ACT1 i PER1.
+
+\subsubsection{ECO3 -- Registre de despeses}
+
+S'implementarà el registre, la consulta, la modificació i l'eliminació de les despeses de l'agrupament, permetent associar-les a una activitat o directament a un àmbit econòmic general. \textbf{Durada: 25 hores.} Depèn de ECO1 i ACT1.
+
+\subsubsection{ECO4 -- Gestió de justificants}
+
+S'implementarà l'adjunció, la consulta i l'eliminació de documents o imatges justificatives associats als ingressos i les despeses registrats. \textbf{Durada: 15 hores.} Depèn de ECO2 i ECO3.
+
+\subsubsection{ECO5 -- Consulta de balanços econòmics}
+
+S'implementarà la consulta de balanços econòmics de les activitats, els campaments i els àmbits generals, així com del conjunt de l'agrupament, mostrant els moviments registrats i la informació pressupostària corresponent. \textbf{Durada: 20 hores.} Depèn de ECO1, ECO2 i ECO3.
+
+\subsubsection{Consulta i informes econòmics}
+
+\subsubsection{INF1 -- Consulta i elaboració d'informació econòmica}
+
+S'implementarà la consulta de resums econòmics, incloent-hi la selecció de despeses i justificants amb filtratges per facilitar la preparació de justificacions de subvencions. \textbf{Durada: 20 hores.} Depèn de ECO4 i ECO5.
+
+\subsubsection{Integració amb serveis externs}
+
+\subsubsection{INT1 -- Integració amb Google Drive}
+
+S'implementarà la integració amb Google Drive per exportar i emmagatzemar informació rellevant de l'aplicació en forma de documents, incloent-hi dades econòmiques, assistències i informació sobre les activitats. \textbf{Durada: 25 hores.} Depèn de ACT3, ACT4, ECO4 i INF1.
+
+\subsubsection{INT2 -- Tancament del curs}
+
+S'implementarà el procés de tancament del curs perquè l'administrador pugui conservar a Google Drive la informació necessària i eliminar les dades del curs finalitzat abans de configurar-ne un de nou. \textbf{Durada: 10 hores.} Depèn de INT1 i ACC2.
+
+\subsection{Documentació i comunicació}
+
+\subsubsection{DC1 -- Seguiment del projecte}
+
+Es realitzarà el seguiment del projecte mitjançant el tauler de Kanban, registrant les tasques pendents, en curs i finalitzades. \textbf{Durada: 20 hores.} Es desenvoluparà de manera continuada durant el projecte.
+
+\subsubsection{DC2 -- Elaboració de la documentació}
+
+Es redactarà i actualitzarà la documentació del projecte durant les diferents fases del desenvolupament, incloent-hi la documentació tècnica i la memòria final del TFG. \textbf{Durada: 40 hores.} Es desenvoluparà de manera progressiva durant el projecte.
+
+\subsubsection{DC3 -- Reunions de seguiment}
+
+Es realitzaran reunions periòdiques amb el director del TFG per revisar l'estat del projecte, validar decisions i detectar possibles desviacions respecte de la planificació. \textbf{Durada: 10 hores.} Es desenvoluparà de manera continuada durant el projecte.
+
+\subsubsection{DC4 -- Preparació de la defensa del TFG}
+
+Es prepararà la presentació final del projecte, incloent-hi l'elaboració del material visual i la preparació de l'exposició oral per defensar el treball davant del tribunal. Aquesta tasca s'iniciarà un cop la memòria estigui redactada de manera completa. \textbf{Durada: 30 hores.} \textbf{Dependències:} DC2

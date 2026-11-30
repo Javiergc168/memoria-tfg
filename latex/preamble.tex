@@ -1,0 +1,128 @@
+\usepackage[T1]{fontenc}
+
+\usepackage[utf8]{inputenc}
+
+\usepackage[catalan]{babel}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage{booktabs}
+
+\usepackage{longtable}
+
+\usepackage{array}
+
+\usepackage{amsmath}
+
+\usepackage{hyperref}
+
+\usepackage{caption}
+\captionsetup[table]{name=Taula}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+
+\usepackage{titlesec}
+
+\titleformat{\subsubsection}
+  {\normalfont\large\bfseries}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+\titleformat{\chapter}[hang]
+    {\normalfont\Large\bfseries}
+    {\thechapter}
+    {1em}
+    {}
+
+\titlespacing*{\chapter}
+    {0pt}
+    {0pt}
+    {1em}
+
+\usepackage{enumitem}
+
+\setlist[itemize]{itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{itemsep=2pt, topsep=2pt, parsep=0pt}
+
+\usepackage[table]{xcolor}
+
+
+
+% Colors de la taula
+\definecolor{encapcalat}{RGB}{104,145,117}
+
+\definecolor{gpclara}{RGB}{236,247,239}
+\definecolor{gpfosca}{RGB}{177,211,187}
+
+\definecolor{iclara}{RGB}{235,245,241}
+\definecolor{ifosca}{RGB}{173,207,194}
+
+\definecolor{perclara}{RGB}{238,245,233}
+\definecolor{perfosca}{RGB}{190,210,173}
+
+\definecolor{actclara}{RGB}{237,246,238}
+\definecolor{actfosca}{RGB}{177,208,181}
+
+\definecolor{ecoclara}{RGB}{239,245,231}
+\definecolor{ecofosca}{RGB}{193,211,168}
+
+\definecolor{calclara}{RGB}{234,246,241}
+\definecolor{calfosca}{RGB}{168,207,190}
+
+\definecolor{infclara}{RGB}{239,242,235}
+\definecolor{inffosca}{RGB}{190,204,177}
+
+\definecolor{intclara}{RGB}{235,244,239}
+\definecolor{intfosca}{RGB}{174,204,190}
+
+\definecolor{dcclara}{RGB}{238,244,240}
+\definecolor{dcfosca}{RGB}{184,207,191}
+
+\definecolor{comparaciobaixa}{RGB}{248,220,220}
+\definecolor{comparaciomitjana}{RGB}{250,235,205}
+\definecolor{comparacioalta}{RGB}{220,240,225}
+
+\usepackage{xcolor}
+\usepackage{pgfgantt}
+\usetikzlibrary{positioning,fit,arrows.meta,backgrounds,shapes.multipart}
+
+% Review marks for intermediate deliveries (see notes-revisio.md, section 9).
+% \pendent{...}: part of the planned scope, not built yet; it must be built before the final
+% delivery and the mark replaced by the real description. Each use is listed in the log as PENDENT.
+% \futur{...}: a real future extension, outside what is planned for the final delivery.
+\definecolor{pendent}{RGB}{184,92,0}
+\definecolor{futur}{RGB}{110,110,110}
+\newcommand{\pendent}[1]{\typeout{PENDENT: linia \the\inputlineno}{\color{pendent}\textbf{[Pendent:}~#1\textbf{]}}}
+\newcommand{\futur}[1]{{\color{futur}\textit{[Extensió futura:~#1]}}}
+
+% Colors for Gantt chart task types
+\definecolor{ganttgp}{RGB}{91, 155, 213}   % Gestió del projecte: blau
+\definecolor{gantti}{RGB}{112, 173, 71}     % Implementació: verd
+\definecolor{ganttacc}{RGB}{237, 125, 49}  % Accessos i control: taronja
+\definecolor{ganttper}{RGB}{165, 105, 189} % Persones: lila
+\definecolor{ganttact}{RGB}{255, 192, 0}   % Activitats: groc
+\definecolor{gantteco}{RGB}{91, 192, 190}  % Economia: turquesa
+\definecolor{ganttinf}{RGB}{226, 107, 107} % Informes: vermell suau
+\definecolor{ganttint}{RGB}{128, 128, 128} % Integracions: gris
+\definecolor{ganttdoc}{RGB}{100, 120, 160} % Documentació i seguiment: blau grisós
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\setlength{\parskip}{0.4em}
+
+\setlength{\parindent}{0pt}
+
+
+% --------------------------------------------------
+% Format dels capítols
+% --------------------------------------------------
+
+
