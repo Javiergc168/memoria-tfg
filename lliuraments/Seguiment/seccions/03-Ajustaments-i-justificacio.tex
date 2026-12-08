@@ -1,0 +1,167 @@
+% COPILOT-DRAFT: redacció generada amb Claude Code. Revisar abans de tancar.
+\chapter{Ajustaments realitzats i justificació}
+
+\section{Canvis en l'abast i la solució proposada}
+\label{sec:seguiment-abast}
+
+La taula~\ref{tab:seguiment-canvis} recull els canvis principals respecte de la proposta de GEP.
+
+\begin{small}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Proposta de GEP} & \textbf{Solució actual} & \textbf{Motiu} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{encapcalat}
+\textbf{Proposta de GEP} & \textbf{Solució actual} & \textbf{Motiu} \\
+\hline
+\endhead
+Una única aplicació mòbil & Aplicació mòbil per als caps i panell web per a l'administrador & La configuració del curs requereix formularis llargs, més còmodes en un ordinador. \\
+\hline
+Gestió d'usuaris sense un procés d'alta definit & Comptes creats per l'administrador i activats amb un enllaç per correu & L'accés és tancat i l'administrador no coneix mai cap contrasenya. \\
+\hline
+Afegir o treure infants d'una activitat individualment & Els infants d'una branca hi participen tots o cap; l'assistència indica qui ha vingut & Simplifica la creació de l'activitat. \\
+\hline
+Assistència d'infants, joves i caps & Assistència només d'infants i joves & Els caps consten com a organitzadors o participants. \\
+\hline
+Eliminar les dades del curs en tancar-lo & Els cursos tancats es conserven en mode de consulta & Es manté l'històric sense dependre d'un servei extern. \\
+\hline
+Integració amb Google Drive & No es farà; els documents es desaran a Drive manualment & Prioritzar les funcionalitats principals (apartat~\ref{sec:seguiment-dificultats}). \\
+\hline
+No prevista & Tasques de preparació de cada activitat, amb responsables i data límit & Permet repartir la preparació entre l'equip de caps. \\
+\hline
+\caption{Canvis respecte de la proposta inicial. Font: Elaboració pròpia.}
+\label{tab:seguiment-canvis}
+\end{longtable}
+\end{small}
+
+\section{Metodologia de treball}
+
+GEP preveia una metodologia basada en Kanban, amb un tauler de Trello per al seguiment de les tasques, Git per al control de versions i reunions setmanals amb el director. També preveia GitHub Copilot com a eina d'assistència a la programació.
+
+A la pràctica, s'ha mantingut el flux de treball continu de Kanban, sense iteracions de durada fixa, i l'ús de Git, amb el desenvolupament organitzat per casos d'ús. Aquesta flexibilitat ha permès, per exemple, avançar el pressupost abans que les activitats. En canvi, ha canviat la manera de fer el seguiment i d'utilitzar l'assistència al desenvolupament.
+
+\subsection*{Seguiment amb documentació pròpia en lloc de Trello}
+
+Finalment no s'ha utilitzat Trello. En un projecte d'una sola persona, el tauler no calia per coordinar ningú, i mantenir-lo obligava a sortir de l'entorn de desenvolupament per anotar en una altra aplicació el que s'acabava de fer. En lloc seu, s'ha creat una carpeta de documentació dins del mateix entorn de treball, que ha funcionat com a agenda del projecte. Conté quatre documents:
+
+\begin{itemize}
+    \item \textbf{Decisions:} més de cent decisions numerades, amb la data i la decisió anterior que modifiquen o substitueixen, i la llista de preguntes encara obertes.
+    \item \textbf{Model de domini:} les entitats, els seus atributs, les relacions i les regles que han de complir.
+    \item \textbf{Casos d'ús:} els fluxos, els requisits i la prioritat de cada cas d'ús.
+    \item \textbf{Estat de la implementació:} què està fet de cada cas d'ús i quines comprovacions s'han executat.
+\end{itemize}
+
+Cada desenvolupament acaba amb l'actualització d'aquests documents. Així, l'estat del projecte queda registrat al costat del codi, i es pot saber què està fet, què falta i per què es va prendre cada decisió.
+
+\subsection*{Desenvolupament assistit amb Claude}
+
+S'ha treballat amb Claude Code, un assistent d'intel·ligència artificial integrat a l'editor, que pot llegir i modificar el projecte i executar-ne les proves. S'ha utilitzat per implementar funcionalitats, escriure i executar proves, mantenir la documentació i preparar esborranys de la memòria. La carpeta de documentació és la base d'aquesta manera de treballar:
+
+\begin{enumerate}
+    \item L'autor defineix la funcionalitat i el seu abast.
+    \item Claude consulta les decisions, el model i l'estat del projecte, i pregunta el que no està definit en lloc de suposar-ho.
+    \item Claude implementa el canvi i executa les proves corresponents.
+    \item L'autor revisa el resultat i en demana els ajustos necessaris.
+    \item Les decisions aprovades i el nou estat queden registrats a la documentació.
+\end{enumerate}
+
+Unes instruccions escrites fixen els límits de l'assistent: no pot inventar requisits ni regles de negoci, només pot registrar decisions aprovades per l'autor i no pot fer cap \textit{commit} sense autorització.
+
+\subsection*{Reunions amb el director}
+
+Al principi, les reunions eren setmanals, tal com estava previst. Aquest ritme va ser útil per tenir un compromís clar, ja que cada setmana calia presentar algun avenç, i per rebre comentaris de manera directa. Un cop el desenvolupament va agafar ritme, se'n va reduir la freqüència, en part per la disponibilitat de tots dos. En acostar-se el lliurament de seguiment, s'han recuperat les reunions setmanals.
+
+El treball entre reunions ha seguit sempre el mateix cicle:
+
+\begin{enumerate}
+    \item L'autor desenvolupa les tasques acordades.
+    \item Un parell de dies abans de la reunió, envia al director la feina feta perquè la pugui revisar.
+    \item A la reunió es comenten les correccions del director.
+    \item A partir de l'estat del projecte, es defineixen les tasques fins a la reunió següent, a una o dues setmanes vista.
+\end{enumerate}
+
+\subsection*{Valoració del canvi}
+
+Aquesta metodologia ha estat més adequada que la prevista, perquè el seguiment forma part del desenvolupament i no és una tasca a part. A més, la mateixa documentació serveix a l'autor per orientar-se i a l'assistent per treballar amb el context correcte. El punt feble és que registra decisions i resultats, però no les hores dedicades a cada tasca, que GEP preveia anotar a Trello.
+
+\section{Dificultats i decisions adoptades}
+\label{sec:seguiment-dificultats}
+
+\subsection*{Organitzadors i participants d'una activitat}
+
+La dificultat més gran ha estat decidir com es representa qui organitza una activitat i qui hi participa. En el disseny inicial, cada activitat tenia una única unitat organitzadora, i els caps d'aquesta unitat eren els únics que la podien modificar. Aquest model funcionava per a l'activitat habitual d'una branca, però no en pensar en casos menys evidents:
+
+\begin{itemize}
+    \item Què passa si una sola persona prepara una activitat i després hi assisteix tothom?
+    \item I si l'organitzen conjuntament dues branques, o una branca i una comissió?
+    \item I si l'organitza o hi participa tot l'equip de caps?
+    \item Qui la pot modificar si un cap entra a la unitat organitzadora, o en surt, quan l'activitat ja està creada?
+\end{itemize}
+
+Per resoldre aquests casos, el model ha passat per diverses versions. Primer es van afegir organitzadors concrets a la unitat principal i després es van permetre diverses unitats organitzadores. Cap de les dues opcions cobria bé el primer cas, perquè l'organització continuava lligada a una unitat.
+
+La solució adoptada separa dues preguntes: \textbf{qui} intervé en l'activitat i \textbf{amb quin paper}. Es poden triar caps individuals, unitats o tot l'equip de caps, i a cadascun se li assigna un dels dos papers:
+
+\begin{itemize}
+    \item \textbf{Organitzador:} prepara l'activitat i, per tant, la pot modificar i eliminar.
+    \item \textbf{Participant:} hi assisteix i en pot consultar la informació, però no la pot modificar.
+\end{itemize}
+
+D'aquesta manera, el paper de cada cap en l'activitat real determina també el seu accés dins de l'aplicació, sense haver de configurar permisos a part. En el primer cas, per exemple, n'hi ha prou d'indicar un cap com a organitzador i tot l'equip com a participant. Si una persona queda inclosa per més d'una via, preval el paper d'organitzador. Quan es tria una unitat, els seus membres es consulten en cada moment, de manera que els canvis a l'equip es reflecteixen automàticament.
+
+\subsection*{Redisseny del model de dades durant el desenvolupament}
+
+El cas de les activitats ha estat el més important, però no l'únic. El model de dades definit a l'inici s'ha hagut d'anar ajustant a mesura que avançava el desenvolupament. Per separat, la majoria d'aquests canvis eren petits, però en conjunt han obligat a repensar bona part del model.
+
+La dificultat és que molts d'aquests canvis no es podien preveure fàcilment sobre el paper. Apareixien en implementar una funcionalitat o en veure-la en pantalla, quan es feia evident que el disseny no encaixava amb el funcionament real de l'agrupament o que era més complex del necessari. Aleshores calia tornar enrere i modificar parts que ja es donaven per acabades: la base de dades, el backend, les pantalles i les proves.
+
+\subsection*{Un panell d'administració no previst}
+
+La planificació de GEP incloïa la gestió dels cursos, els usuaris i els infants i joves, però no un panell d'administració. La necessitat es va fer evident en pensar en la continuïtat de l'aplicació: cada curs és diferent de l'anterior. Canvien els infants i joves, canvien els caps i poden canviar les unitats organitzatives. Per tant, calia un espai des d'on l'administrador pogués preparar i mantenir cada curs.
+
+La primera qüestió va ser on situar-lo. L'aplicació mòbil està pensada per a l'ús quotidià dels caps, amb consultes i accions ràpides. En canvi, configurar un curs és una feina més llarga i puntual, amb moltes dades per introduir i revisar, que resulta poc pràctica en una pantalla petita.
+
+La decisió adoptada ha estat separar els dos usos: l'aplicació mòbil per als caps i un panell web, pensat per a l'ordinador, per a l'administrador. Tots dos comparteixen el mateix backend i les mateixes dades. Aquesta decisió ha comportat desenvolupar un segon client que no constava a la planificació, però permet que cada eina s'adapti a la manera com s'utilitza.
+
+\subsection*{Massa temps de disseny abans de començar a implementar}
+
+La principal dificultat organitzativa ha estat fer el pas del disseny a la implementació. A l'inici es va dedicar massa temps a intentar deixar el disseny tancat abans d'escriure codi, i això va endarrerir l'arrencada del desenvolupament. Aquesta desviació es veu a la taula~\ref{tab:seguiment-temporal}: l'entorn de desenvolupament, previst per a les setmanes del 12 i el 19 d'octubre, no es va registrar fins al dia 27.
+
+A més, aquest esforç no va evitar els redissenys posteriors, ja que molts dels problemes només es van fer visibles en implementar. Començar abans amb una primera versió senzilla hauria permès detectar-los més aviat i, probablement, avançar més de pressa. Per això, un cop iniciat el desenvolupament, el disseny de cada funcionalitat s'ha anat concretant en el moment d'implementar-la.
+
+Tot i que el volum de feina completada és ara el previst, l'arrencada tardana i la feina no planificada han deixat poc marge per a les últimes setmanes. Per mitigar-ho, s'ha decidit ometre la integració amb Google Drive. És una de les mesures que ja preveia el pla de contingència de GEP, i allibera 25 hores per a les funcionalitats de més prioritat. L'aplicació pot funcionar sense aquesta integració: els documents que generi s'hauran de desar a Google Drive manualment.
+
+\section{Impacte dels canvis en el pressupost}
+
+Hi ha dos canvis amb un efecte directe sobre el pressupost. D'una banda, l'omissió de la integració amb Google Drive (INT1) redueix la planificació de 540 a 515 hores. De l'altra, l'ús de Claude afegeix un cost genèric que GEP no preveia: 20~€ al mes durant tres mesos, 60~€ en total. La taula~\ref{tab:seguiment-pressupost} compara el pressupost de GEP amb el que resulta d'aplicar el mateix càlcul amb aquests dos canvis.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedleft\arraybackslash}p{2.6cm}|>{\raggedleft\arraybackslash}p{2.9cm}|>{\raggedleft\arraybackslash}p{2.8cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Concepte} & \textbf{GEP [€]} & \textbf{Actualitzat [€]} & \textbf{Diferència [€]} \\
+\hline
+Costos de personal (CPA) & 13.889,18 & 13.274,05 & $-$615,13 \\
+\hline
+Costos genèrics (CG) & 107,65 & 167,65 & $+$60,00 \\
+\hline
+Contingències (15\,\%) & 2.099,52 & 2.016,26 & $-$83,26 \\
+\hline
+Imprevistos & 1.290,78 & 1.290,78 & 0,00 \\
+\hline
+\rowcolor{gpfosca}
+\textbf{Total} & \textbf{17.387,13} & \textbf{16.748,74} & \textbf{$-$638,39} \\
+\hline
+\end{tabular}
+\caption{Efecte dels canvis sobre el pressupost. Font: Elaboració pròpia.}
+\label{tab:seguiment-pressupost}
+\end{table}
+
+Aquesta diferència no s'ha d'entendre com un estalvi, sinó com un marge per compensar la feina no prevista. El temps addicional de disseny, els redissenys del model de dades i el panell d'administració augmenten el cost de personal. Les 25 hores alliberades en compensen una part. Si no són suficients, la resta s'haurà de cobrir amb la partida de contingències.
+
+La resta d'eines incorporades (Django, PostgreSQL, Docker i l'enviament de correus amb Gmail) no tenen cap cost en l'ús que se'n fa.

@@ -28,10 +28,13 @@ memoria-tfg/
 	│   ├── main.tex
 	│   ├── seccions/
 	│   └── figures/
-	└── L4-integracio-final/
+	├── L4-integracio-final/
+	│	├── main.tex
+	│	├── seccions/
+	│	└── figures/
+	└── Seguiment/
 		├── main.tex
-		├── seccions/
-		└── figures/
+		└── seccions/
 ```
 
 ## Que hi ha en cada carpeta
@@ -77,6 +80,13 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 ```bash
 cd lliuraments/L4-integracio-final
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+### Informe de seguiment
+
+```bash
+cd lliuraments/Seguiment
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 

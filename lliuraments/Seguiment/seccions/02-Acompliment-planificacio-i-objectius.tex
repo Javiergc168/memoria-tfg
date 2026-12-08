@@ -1,0 +1,172 @@
+% COPILOT-DRAFT: redacció generada amb Claude Code. Revisar abans de tancar.
+\chapter{Acompliment de la planificació i dels objectius}
+
+\section{Treball realitzat}
+
+La taula~\ref{tab:seguiment-estat} mostra l'estat de les tasques definides a GEP. Les columnes expressen el progrés en hores de la planificació: de les hores previstes per a cada tasca, quina part correspon a feina ja completada i quina a feina pendent. En les tasques en curs, aquest repartiment és una estimació. No són, per tant, les hores reals de dedicació. L'abast d'algunes tasques s'ha ajustat respecte de GEP (apartat~\ref{sec:seguiment-abast}).
+
+\begin{small}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\centering\arraybackslash}p{1.4cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Tasca} & \textbf{Previst} & \textbf{Completat} & \textbf{Pendent} & \textbf{Situació} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{encapcalat}
+\textbf{Tasca} & \textbf{Previst} & \textbf{Completat} & \textbf{Pendent} & \textbf{Situació} \\
+\hline
+\endhead
+\rowcolor{gpfosca}
+\textbf{Completades} & \textbf{255 h} & \textbf{255 h} & \textbf{0 h} & \\
+\hline
+GP1--GP4 -- Gestió del projecte & 70 h & 70 h & 0 h & Lliuraments de GEP completats. \\
+\hline
+I1--I4 -- Inception & 55 h & 55 h & 0 h & Requeriments, entorn, interfícies i model de dades. \\
+\hline
+ACC1--ACC3 -- Usuaris, cursos i permisos & 50 h & 50 h & 0 h & Inici de sessió, activació de comptes per correu, cursos, unitats, rols i accés segons el rol i l'estat del curs. \\
+\hline
+PER1 -- Infants i joves & 15 h & 15 h & 0 h & Gestió des del panell, amb una branca per curs. \\
+\hline
+ACT3 -- Agenda & 15 h & 15 h & 0 h & Calendari i llista mensual, amb cerca i filtres. \\
+\hline
+ACT4 -- Participants & 20 h & 20 h & 0 h & Branques, unitats, caps individuals o tot l'equip de caps. \\
+\hline
+ACT5 -- Assistència & 15 h & 15 h & 0 h & Assistència i nota breu per a cada infant o jove. \\
+\hline
+ECO1 -- Pressupostos & 15 h & 15 h & 0 h & Import global i distribució entre unitats. \\
+\hline
+\rowcolor{gpfosca}
+\textbf{En curs} & \textbf{160 h} & \textbf{107 h} & \textbf{53 h} & \\
+\hline
+ACT1 -- Activitats & 25 h & 20 h & 5 h & Creació, consulta i modificació fetes. Falta eliminar activitats des de l'aplicació; el backend ja ho permet. \\
+\hline
+ECO2, ECO3 -- Ingressos i despeses & 50 h & 35 h & 15 h & Fets per als moviments d'una activitat. Falten els moviments generals i el seguiment dels pagaments dels participants. \\
+\hline
+ECO4 -- Justificants & 15 h & 12 h & 3 h & Es poden adjuntar, substituir i eliminar. Falta poder visualitzar el fitxer desat. \\
+\hline
+DC1--DC3 -- Seguiment, documentació i reunions & 70 h & 40 h & 30 h & Avancen en paral·lel al desenvolupament. Falta, sobretot, acabar la memòria. \\
+\hline
+\rowcolor{gpfosca}
+\textbf{No iniciades} & \textbf{125 h} & \textbf{0 h} & \textbf{125 h} & \\
+\hline
+ACT2 -- Campaments & 20 h & 0 h & 20 h & Es poden crear com a activitat de diversos dies, però sense gestió específica. \\
+\hline
+ECO5 -- Balanços & 20 h & 0 h & 20 h & Només hi ha els totals de cada activitat i l'import disponible de cada unitat. \\
+\hline
+INF1 -- Informació econòmica & 20 h & 0 h & 20 h & Falta concretar el contingut i el format dels informes. \\
+\hline
+INT2 -- Tancament del curs & 10 h & 0 h & 10 h & Els estats del curs ja existeixen. Falta l'exportació de la informació. \\
+\hline
+INT1 -- Google Drive & 25 h & 0 h & 25 h & És la funcionalitat de menys prioritat. \\
+\hline
+DC4 -- Defensa & 30 h & 0 h & 30 h & Es prepararà un cop acabada la memòria. \\
+\hline
+\rowcolor{encapcalat}
+\textbf{TOTAL} & \textbf{540 h} & \textbf{362 h} & \textbf{178 h} & \\
+\hline
+\caption{Progrés de les tasques a 8 de desembre de 2026, en hores de la planificació de GEP. Font: Elaboració pròpia.}
+\label{tab:seguiment-estat}
+\end{longtable}
+\end{small}
+
+En conjunt, s'han completat 362 de les 540 hores previstes, un 67\,\% del projecte.
+
+Les funcionalitats s'han acompanyat de proves. El backend disposa de més de 580 proves automatitzades, i el panell, d'una bateria de proves en un navegador real. L'aplicació mòbil s'ha comprovat sobretot en la versió web i, de manera puntual, en un telèfon.
+
+\newpage
+
+\section{Grau d'assoliment dels objectius}
+
+La taula~\ref{tab:seguiment-objectius} mostra el grau d'assoliment de cadascun dels objectius específics definits a GEP, amb una breu justificació del seu estat actual.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\centering\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{7.5cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Objectiu} & \textbf{Estat} & \textbf{Justificació} \\
+\hline
+Analitzar les necessitats i els processos & \cellcolor{comparacioalta}Assolit & Anàlisi feta a GEP i concretada en deu casos d'ús. \\
+\hline
+Definir una proposta de solució & \cellcolor{comparacioalta}Assolit & Aplicació mòbil per als caps i panell web per a l'administrador. \\
+\hline
+Dissenyar l'arquitectura i el model de dades & \cellcolor{comparacioalta}Assolit & Implementats i en ús. Falta concretar els campaments. \\
+\hline
+Desenvolupar la solució & \cellcolor{comparaciomitjana}En procés & Falten els balanços, els informes i l'exportació. \\
+\hline
+Generar la informació administrativa i econòmica des de la gestió habitual & \cellcolor{comparaciomitjana}En procés & Els moviments ja es registren des de l'activitat. Falta poder-los explotar en balanços i informes. \\
+\hline
+Mantenir la compatibilitat amb les eines actuals & \cellcolor{comparaciomitjana}En procés & L'aplicació no substitueix cap eina. La integració amb Google Drive no s'ha iniciat. \\
+\hline
+Validar la solució amb proves & \cellcolor{comparaciomitjana}En procés & Proves automatitzades al backend i al panell. Falten proves sistemàtiques en dispositius mòbils. \\
+\hline
+Avaluar la solució i la seva utilitat & \cellcolor{comparaciobaixa}No iniciat & Depèn de la validació amb caps de l'agrupament. \\
+\hline
+\end{tabular}
+\caption{Grau d'assoliment dels objectius específics. Font: Elaboració pròpia.}
+\label{tab:seguiment-objectius}
+\end{table}
+
+\section{Seguiment temporal}
+\label{sec:seguiment-temporal}
+
+La taula~\ref{tab:seguiment-temporal} compara les setmanes previstes al Gantt de GEP de cada tasca de desenvolupament amb les dates en què s'ha incorporat als repositoris de codi. Aquestes dates indiquen quan es va registrar la feina, no les hores que va requerir.
+
+\begin{small}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\rowcolor{encapcalat}
+\textbf{Tasca} & \textbf{Previst (setmanes del)} & \textbf{Registrat a Git} & \textbf{Desviació} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{encapcalat}
+\textbf{Tasca} & \textbf{Previst (setmanes del)} & \textbf{Registrat a Git} & \textbf{Desviació} \\
+\hline
+\endhead
+I2 -- Entorn de desenvolupament & 12 i 19 d'octubre & 27 d'octubre & Endarrerit \\
+\hline
+ACC1 -- Usuaris i autenticació & 26 d'octubre & 27 d'octubre -- 17 de novembre & Endarrerit (activació per correu) \\
+\hline
+ACC2 -- Cursos i estructura & 26 d'octubre i 2 de novembre & 4 -- 5 de novembre & Segons el previst \\
+\hline
+ACC3 -- Permisos d'accés & 2 de novembre & 25 de novembre & Endarrerit (aplicats amb les activitats) \\
+\hline
+PER1 -- Infants i joves & 2 i 9 de novembre & 9 de novembre & Segons el previst \\
+\hline
+ACT1 -- Activitats & 9 de novembre & Des del 25 de novembre & Endarrerit, en curs \\
+\hline
+ACT2 -- Campaments & 16 i 23 de novembre & No iniciat & Endarrerit \\
+\hline
+ACT3 -- Agenda & 16 i 23 de novembre & 7 de desembre & Endarrerit \\
+\hline
+ACT4 -- Participants & 16 i 23 de novembre & 25 de novembre -- 2 de desembre & Endarrerit \\
+\hline
+ACT5 -- Assistència & 30 de novembre & 1 de desembre & Segons el previst \\
+\hline
+ECO1 -- Pressupostos & 30 de novembre & 10 de novembre & Avançat \\
+\hline
+ECO2 -- Ingressos & 30 de novembre, 7 i 14 de desembre & Des del 4 de desembre & Avançat, en curs \\
+\hline
+ECO3 -- Despeses & 30 de novembre, 7 i 14 de desembre & Des del 4 de desembre & Avançat, en curs \\
+\hline
+ECO4 -- Justificants & 14 i 21 de desembre & Des del 4 de desembre & Avançat, en curs \\
+\hline
+ECO5 -- Balanços & 14 i 21 de desembre & No iniciat & Dins del termini \\
+\hline
+INF1 -- Informació econòmica & 21 i 28 de desembre & No iniciat & Dins del termini \\
+\hline
+INT1 -- Google Drive & 28 de desembre & No iniciat & Dins del termini \\
+\hline
+INT2 -- Tancament del curs & 4 de gener & No iniciat & Dins del termini \\
+\hline
+\caption{Comparació entre el Gantt de GEP i l'evolució registrada a Git. Font: Elaboració pròpia.}
+\label{tab:seguiment-temporal}
+\end{longtable}
+\end{small}
+
+Tot i les desviacions de tasques concretes, el volum de feina completada és el previst. Sense comptar la documentació i el seguiment, que són continus, el Gantt preveia haver completat unes 320 hores a 8 de desembre: les 300 de les tasques fins a ECO1 i una part d'ECO2 i ECO3. A la mateixa data se n'han completat 322. L'endarreriment dels campaments (20 h) i la part pendent de les activitats (5 h) es compensen amb la gestió econòmica, que va avançada.
+
+L'inici del desenvolupament es va endarrerir pel temps dedicat al disseny previ (apartat~\ref{sec:seguiment-dificultats}). L'endarreriment de les activitats, en canvi, coincideix amb feina que no constava com a tasca pròpia a la planificació: el panell d'administració, l'activació dels comptes per correu i el sistema de disseny de l'aplicació. També s'ha revisat diverses vegades qui organitza una activitat i qui hi participa. La conseqüència principal és que els campaments es desplacen al final del desenvolupament, després dels balanços i els informes.
