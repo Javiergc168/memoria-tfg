@@ -18,7 +18,7 @@ La taula~\ref{tab:seguiment-estat} mostra l'estat de les tasques definides a GEP
 \hline
 \endhead
 \rowcolor{gpfosca}
-\textbf{Completades} & \textbf{255 h} & \textbf{255 h} & \textbf{0 h} & \\
+\textbf{Completades} & \textbf{325 h} & \textbf{325 h} & \textbf{0 h} & \\
 \hline
 GP1--GP4 -- Gestió del projecte & 70 h & 70 h & 0 h & Lliuraments de GEP completats. \\
 \hline
@@ -36,23 +36,23 @@ ACT5 -- Assistència & 15 h & 15 h & 0 h & Assistència i nota breu per a cada i
 \hline
 ECO1 -- Pressupostos & 15 h & 15 h & 0 h & Import global i distribució entre unitats. \\
 \hline
+ECO2, ECO3 -- Ingressos i despeses & 50 h & 50 h & 0 h & Registre de moviments d'una activitat i de moviments generals. \\
+\hline
+ECO5 -- Balanços & 20 h & 20 h & 0 h & Pàgina de balanços, amb el detall de cada unitat. \\
+\hline
 \rowcolor{gpfosca}
-\textbf{En curs} & \textbf{160 h} & \textbf{107 h} & \textbf{53 h} & \\
+\textbf{En curs} & \textbf{110 h} & \textbf{72 h} & \textbf{38 h} & \\
 \hline
 ACT1 -- Activitats & 25 h & 20 h & 5 h & Creació, consulta i modificació fetes. Falta eliminar activitats des de l'aplicació; el backend ja ho permet. \\
-\hline
-ECO2, ECO3 -- Ingressos i despeses & 50 h & 35 h & 15 h & Fets per als moviments d'una activitat. Falten els moviments generals i el seguiment dels pagaments dels participants. \\
 \hline
 ECO4 -- Justificants & 15 h & 12 h & 3 h & Es poden adjuntar, substituir i eliminar. Falta poder visualitzar el fitxer desat. \\
 \hline
 DC1--DC3 -- Seguiment, documentació i reunions & 70 h & 40 h & 30 h & Avancen en paral·lel al desenvolupament. Falta, sobretot, acabar la memòria. \\
 \hline
 \rowcolor{gpfosca}
-\textbf{No iniciades} & \textbf{125 h} & \textbf{0 h} & \textbf{125 h} & \\
+\textbf{No iniciades} & \textbf{105 h} & \textbf{0 h} & \textbf{105 h} & \\
 \hline
 ACT2 -- Campaments & 20 h & 0 h & 20 h & Es poden crear com a activitat de diversos dies, però sense gestió específica. \\
-\hline
-ECO5 -- Balanços & 20 h & 0 h & 20 h & Només hi ha els totals de cada activitat i l'import disponible de cada unitat. \\
 \hline
 INF1 -- Informació econòmica & 20 h & 0 h & 20 h & Falta concretar el contingut i el format dels informes. \\
 \hline
@@ -63,16 +63,16 @@ INT1 -- Google Drive & 25 h & 0 h & 25 h & És la funcionalitat de menys priorit
 DC4 -- Defensa & 30 h & 0 h & 30 h & Es prepararà un cop acabada la memòria. \\
 \hline
 \rowcolor{encapcalat}
-\textbf{TOTAL} & \textbf{540 h} & \textbf{362 h} & \textbf{178 h} & \\
+\textbf{TOTAL} & \textbf{540 h} & \textbf{397 h} & \textbf{143 h} & \\
 \hline
-\caption{Progrés de les tasques a 8 de desembre de 2026, en hores de la planificació de GEP. Font: Elaboració pròpia.}
+\caption{Progrés de les tasques a 17 de desembre de 2026, en hores de la planificació de GEP. Font: Elaboració pròpia.}
 \label{tab:seguiment-estat}
 \end{longtable}
 \end{small}
 
-En conjunt, s'han completat 362 de les 540 hores previstes, un 67\,\% del projecte.
+En conjunt, s'han completat 397 de les 540 hores previstes, un 74\,\% del projecte.
 
-Les funcionalitats s'han acompanyat de proves. El backend disposa de més de 580 proves automatitzades, i el panell, d'una bateria de proves en un navegador real. L'aplicació mòbil s'ha comprovat sobretot en la versió web i, de manera puntual, en un telèfon.
+Les funcionalitats s'han acompanyat de proves. El backend disposa de més de 610 proves automatitzades, i el panell, d'una bateria de proves en un navegador real. L'aplicació mòbil s'ha comprovat sobretot en la versió web i, de manera puntual, en un telèfon.
 
 \newpage
 
@@ -92,13 +92,13 @@ Analitzar les necessitats i els processos & \cellcolor{comparacioalta}Assolit & 
 \hline
 Definir una proposta de solució & \cellcolor{comparacioalta}Assolit & Aplicació mòbil per als caps i panell web per a l'administrador. \\
 \hline
-Dissenyar l'arquitectura i el model de dades & \cellcolor{comparacioalta}Assolit & Implementats i en ús. Falta concretar els campaments. \\
+Dissenyar l'arquitectura i el model de dades & \cellcolor{comparacioalta}Assolit & Implementats i en ús. El detall dels campaments es concretarà en desenvolupar-los. \\
 \hline
-Desenvolupar la solució & \cellcolor{comparaciomitjana}En procés & Falten els balanços, els informes i l'exportació. \\
+Desenvolupar la solució & \cellcolor{comparaciomitjana}En procés & Falten els informes, l'exportació i la gestió específica dels campaments. \\
 \hline
-Generar la informació administrativa i econòmica des de la gestió habitual & \cellcolor{comparaciomitjana}En procés & Els moviments ja es registren des de l'activitat. Falta poder-los explotar en balanços i informes. \\
+Generar la informació administrativa i econòmica des de la gestió habitual & \cellcolor{comparaciomitjana}En procés & Els moviments ja es registren des de l'activitat i es reflecteixen en els balanços. Falten els informes. \\
 \hline
-Mantenir la compatibilitat amb les eines actuals & \cellcolor{comparaciomitjana}En procés & L'aplicació no substitueix cap eina. La integració amb Google Drive no s'ha iniciat. \\
+Mantenir la compatibilitat amb les eines actuals & \cellcolor{comparaciomitjana}En procés & L'aplicació pot conviure amb les eines actuals, sense obligar a substituir-ne cap. La integració amb Google Drive no s'ha iniciat. \\
 \hline
 Validar la solució amb proves & \cellcolor{comparaciomitjana}En procés & Proves automatitzades al backend i al panell. Falten proves sistemàtiques en dispositius mòbils. \\
 \hline
@@ -148,13 +148,13 @@ ACT5 -- Assistència & 30 de novembre & 1 de desembre & Segons el previst \\
 \hline
 ECO1 -- Pressupostos & 30 de novembre & 10 de novembre & Avançat \\
 \hline
-ECO2 -- Ingressos & 30 de novembre, 7 i 14 de desembre & Des del 4 de desembre & Avançat, en curs \\
+ECO2 -- Ingressos & 30 de novembre, 7 i 14 de desembre & 4 -- 11 de desembre & Segons el previst \\
 \hline
-ECO3 -- Despeses & 30 de novembre, 7 i 14 de desembre & Des del 4 de desembre & Avançat, en curs \\
+ECO3 -- Despeses & 30 de novembre, 7 i 14 de desembre & 4 -- 11 de desembre & Segons el previst \\
 \hline
 ECO4 -- Justificants & 14 i 21 de desembre & Des del 4 de desembre & Avançat, en curs \\
 \hline
-ECO5 -- Balanços & 14 i 21 de desembre & No iniciat & Dins del termini \\
+ECO5 -- Balanços & 14 i 21 de desembre & 17 de desembre & Avançat \\
 \hline
 INF1 -- Informació econòmica & 21 i 28 de desembre & No iniciat & Dins del termini \\
 \hline
@@ -167,6 +167,13 @@ INT2 -- Tancament del curs & 4 de gener & No iniciat & Dins del termini \\
 \end{longtable}
 \end{small}
 
-Tot i les desviacions de tasques concretes, el volum de feina completada és el previst. Sense comptar la documentació i el seguiment, que són continus, el Gantt preveia haver completat unes 320 hores a 8 de desembre: les 300 de les tasques fins a ECO1 i una part d'ECO2 i ECO3. A la mateixa data se n'han completat 322. L'endarreriment dels campaments (20 h) i la part pendent de les activitats (5 h) es compensen amb la gestió econòmica, que va avançada.
+La comparació del Gantt amb les hores de la taula~\ref{tab:seguiment-estat} mostra dues desviacions de sentit contrari:
+
+\begin{itemize}
+    \item \textbf{Feina endarrerida:} de les tasques que ja haurien d'estar acabades, les anteriors a ECO4, queden pendents 25 hores: les 20 dels campaments (ACT2) i 5 de les activitats (ACT1).
+    \item \textbf{Feina avançada:} els justificants (ECO4) i els balanços (ECO5) estaven previstos fins a la setmana del 21 de desembre i ja se n'han completat 32 de les 35 hores.
+\end{itemize}
+
+Així, l'avenç de la gestió econòmica compensa en part l'endarreriment de les activitats i els campaments. La documentació i el seguiment (DC1--DC3) continuen fins al final del projecte, però també van endarrerits: se n'han completat 40 de les 70 hores, quan el Gantt en situava unes 53 a 17 de desembre.
 
 L'inici del desenvolupament es va endarrerir pel temps dedicat al disseny previ (apartat~\ref{sec:seguiment-dificultats}). L'endarreriment de les activitats, en canvi, coincideix amb feina que no constava com a tasca pròpia a la planificació: el panell d'administració, l'activació dels comptes per correu i el sistema de disseny de l'aplicació. També s'ha revisat diverses vegades qui organitza una activitat i qui hi participa. La conseqüència principal és que els campaments es desplacen al final del desenvolupament, després dels balanços i els informes.

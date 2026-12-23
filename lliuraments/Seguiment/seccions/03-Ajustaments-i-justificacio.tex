@@ -28,7 +28,9 @@ Assistència d'infants, joves i caps & Assistència només d'infants i joves & E
 \hline
 Eliminar les dades del curs en tancar-lo & Els cursos tancats es conserven en mode de consulta & Es manté l'històric sense dependre d'un servei extern. \\
 \hline
-Integració amb Google Drive & No es farà; els documents es desaran a Drive manualment & Prioritzar les funcionalitats principals (apartat~\ref{sec:seguiment-dificultats}). \\
+Integració amb Google Drive & Exportació de la informació en un document descarregable & Evita els possibles costos i la dependència d'un servei extern (apartat~\ref{sec:seguiment-dificultats}). \\
+\hline
+Seguiment dels pagaments de cada participant & Els pagaments es registren com a ingressos de l'activitat & El registre d'ingressos ja cobreix aquesta necessitat sense una funcionalitat a part. \\
 \hline
 No prevista & Tasques de preparació de cada activitat, amb responsables i data límit & Permet repartir la preparació entre l'equip de caps. \\
 \hline
@@ -132,11 +134,23 @@ La principal dificultat organitzativa ha estat fer el pas del disseny a la imple
 
 A més, aquest esforç no va evitar els redissenys posteriors, ja que molts dels problemes només es van fer visibles en implementar. Començar abans amb una primera versió senzilla hauria permès detectar-los més aviat i, probablement, avançar més de pressa. Per això, un cop iniciat el desenvolupament, el disseny de cada funcionalitat s'ha anat concretant en el moment d'implementar-la.
 
-Tot i que el volum de feina completada és ara el previst, l'arrencada tardana i la feina no planificada han deixat poc marge per a les últimes setmanes. Per mitigar-ho, s'ha decidit ometre la integració amb Google Drive. És una de les mesures que ja preveia el pla de contingència de GEP, i allibera 25 hores per a les funcionalitats de més prioritat. L'aplicació pot funcionar sense aquesta integració: els documents que generi s'hauran de desar a Google Drive manualment.
+L'arrencada tardana i la feina no planificada han deixat poc marge per a les últimes setmanes, i això ha obligat a revisar l'abast de les funcionalitats pendents.
+
+\subsection*{Exportació de documents en lloc de la integració amb Google Drive}
+
+GEP preveia connectar l'aplicació amb Google Drive per desar-hi automàticament la documentació generada. En revisar aquesta funcionalitat, s'ha decidit no fer-la per tres motius:
+
+\begin{itemize}
+    \item \textbf{Possibles costos:} segons el tipus d'accés i el volum d'ús, la connexió amb Google Drive pot comportar despeses, difícils d'assumir per a una entitat de voluntariat.
+    \item \textbf{Dependència externa:} caldria gestionar els permisos dels comptes de Google i els errors de connexió, i mantenir la integració quan el servei canviés.
+    \item \textbf{Temps disponible:} l'exportació és més senzilla. S'estima en 15 hores, davant de les 25 que GEP preveia per a la integració, i les 10 de diferència es poden dedicar a funcionalitats de més prioritat. Ometre la integració ja era una de les mesures del pla de contingència de GEP.
+\end{itemize}
+
+En lloc seu, l'aplicació permetrà exportar la informació en un document descarregable, que cada agrupament podrà desar on vulgui, també a Google Drive. Així es manté l'objectiu principal, que és conservar la informació fora de l'aplicació. L'única diferència és que la còpia a Google Drive s'haurà de fer manualment.
 
 \section{Impacte dels canvis en el pressupost}
 
-Hi ha dos canvis amb un efecte directe sobre el pressupost. D'una banda, l'omissió de la integració amb Google Drive (INT1) redueix la planificació de 540 a 515 hores. De l'altra, l'ús de Claude afegeix un cost genèric que GEP no preveia: 20~€ al mes durant tres mesos, 60~€ en total. La taula~\ref{tab:seguiment-pressupost} compara el pressupost de GEP amb el que resulta d'aplicar el mateix càlcul amb aquests dos canvis.
+Hi ha dos canvis amb un efecte directe sobre el pressupost. D'una banda, substituir la integració amb Google Drive (INT1) per una exportació de documents redueix aquesta tasca de 25 a 15 hores i el total de la planificació, de 540 a 530. El cost de la tasca s'ha reduït en la mateixa proporció. De l'altra, l'ús de Claude afegeix un cost genèric que GEP no preveia: 20~€ al mes durant tres mesos, 60~€ en total. La taula~\ref{tab:seguiment-pressupost} compara el pressupost de GEP amb el que resulta d'aplicar el mateix càlcul amb aquests dos canvis.
 
 \begin{table}[H]
 \centering
@@ -146,22 +160,22 @@ Hi ha dos canvis amb un efecte directe sobre el pressupost. D'una banda, l'omiss
 \rowcolor{encapcalat}
 \textbf{Concepte} & \textbf{GEP [€]} & \textbf{Actualitzat [€]} & \textbf{Diferència [€]} \\
 \hline
-Costos de personal (CPA) & 13.889,18 & 13.274,05 & $-$615,13 \\
+Costos de personal (CPA) & 13.889,18 & 13.643,13 & $-$246,05 \\
 \hline
 Costos genèrics (CG) & 107,65 & 167,65 & $+$60,00 \\
 \hline
-Contingències (15\,\%) & 2.099,52 & 2.016,26 & $-$83,26 \\
+Contingències (15\,\%) & 2.099,52 & 2.071,62 & $-$27,90 \\
 \hline
 Imprevistos & 1.290,78 & 1.290,78 & 0,00 \\
 \hline
 \rowcolor{gpfosca}
-\textbf{Total} & \textbf{17.387,13} & \textbf{16.748,74} & \textbf{$-$638,39} \\
+\textbf{Total} & \textbf{17.387,13} & \textbf{17.173,18} & \textbf{$-$213,95} \\
 \hline
 \end{tabular}
 \caption{Efecte dels canvis sobre el pressupost. Font: Elaboració pròpia.}
 \label{tab:seguiment-pressupost}
 \end{table}
 
-Aquesta diferència no s'ha d'entendre com un estalvi, sinó com un marge per compensar la feina no prevista. El temps addicional de disseny, els redissenys del model de dades i el panell d'administració augmenten el cost de personal. Les 25 hores alliberades en compensen una part. Si no són suficients, la resta s'haurà de cobrir amb la partida de contingències.
+Aquesta diferència no s'ha d'entendre com un estalvi, sinó com un marge per compensar la feina no prevista. El temps addicional de disseny, els redissenys del model de dades i el panell d'administració augmenten el cost de personal. Les 10 hores alliberades només en compensen una petita part. La resta s'haurà de cobrir amb la partida de contingències.
 
 La resta d'eines incorporades (Django, PostgreSQL, Docker i l'enviament de correus amb Gmail) no tenen cap cost en l'ús que se'n fa.

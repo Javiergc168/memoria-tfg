@@ -3,7 +3,7 @@
 
 \section{Tasques pendents}
 
-La taula~\ref{tab:seguiment-pendents} mostra les tasques pendents per ordre d'execució. La dedicació correspon a les hores pendents de la taula~\ref{tab:seguiment-estat}, sense la integració amb Google Drive, que no es farà (apartat~\ref{sec:seguiment-dificultats}). La validació amb caps no constava com a tasca pròpia a GEP i s'hi afegeix amb una estimació de 10 hores.
+La taula~\ref{tab:seguiment-pendents} mostra les tasques pendents per ordre d'execució. La dedicació correspon a les hores pendents de la taula~\ref{tab:seguiment-estat}, excepte en el cas d'INT1: la integració amb Google Drive se substitueix per una exportació de documents, estimada en 15 hores en lloc de 25 (apartat~\ref{sec:seguiment-dificultats}). La validació amb caps no constava com a tasca pròpia a GEP i s'hi afegeix amb una estimació de 10 hores.
 
 \begin{table}[H]
 \centering
@@ -13,17 +13,17 @@ La taula~\ref{tab:seguiment-pendents} mostra les tasques pendents per ordre d'ex
 \rowcolor{encapcalat}
 \textbf{Tasca} & \textbf{Prioritat} & \textbf{Dedicació} & \textbf{Data prevista} \\
 \hline
-Completar activitats, moviments i justificants (ACT1, ECO2--ECO4) & Alta & 23 h & 16/12/2026 \\
+Completar activitats i justificants (ACT1, ECO4) & Alta & 8 h & 19/12/2026 \\
 \hline
-Balanços econòmics (ECO5) & Alta & 20 h & 22/12/2026 \\
+Informació econòmica (INF1) & Mitjana & 20 h & 24/12/2026 \\
 \hline
-Informació econòmica i exportació (INF1) & Mitjana & 20 h & 29/12/2026 \\
+Exportació de documents (INT1) & Mitjana & 15 h & 29/12/2026 \\
 \hline
 Campaments (ACT2) & Mitjana & 20 h & 04/01/2027 \\
 \hline
 Tancament del curs (INT2) & Mitjana & 10 h & 07/01/2027 \\
 \hline
-Validació amb caps i proves en dispositius mòbils & Alta & 10 h & 08/01/2027 \\
+Validació amb caps, correccions i proves en dispositius mòbils & Alta & 10 h & 08/01/2027 \\
 \hline
 Memòria definitiva, seguiment i reunions (DC1--DC3) & Alta & 30 h & 12/01/2027 \\
 \hline
@@ -36,7 +36,7 @@ Preparació de la defensa (DC4) & Alta & 30 h & 18/01/2027 \\
 
 \section{Planificació temporal actualitzada}
 
-El projecte arriba a aquesta fita amb la gestió d'activitats gairebé completa i la gestió econòmica començada. La figura~\ref{fig:seguiment-gantt} mostra la previsió fins al final. La validació i la memòria avancen en paral·lel amb les últimes funcionalitats, de manera que els comentaris dels caps es puguin incorporar abans del lliurament.
+El projecte arriba a aquesta fita amb la gestió d'activitats i la gestió econòmica gairebé completes. La figura~\ref{fig:seguiment-gantt} mostra la previsió fins al final. La validació i la memòria avancen en paral·lel amb les últimes funcionalitats, de manera que els comentaris dels caps es puguin incorporar abans del lliurament. Les sessions amb els caps es faran fins al 5 de gener, i els dies del 6 al 8 es reserven per a les correccions que en surtin.
 
 \begin{figure}[H]
 \centering
@@ -63,10 +63,10 @@ El projecte arriba a aquesta fita amb la gestió d'activitats gairebé completa 
 \gantttitle{4/1}{7}
 \gantttitle{11/1}{7}
 \gantttitle{18/1}{7} \\
-\ganttbar[bar/.append style={fill=ganttact}]{ACT1, ECO2--ECO4}{2}{10} \\
 \ganttmilestone{Lliurament de seguiment}{11} \\
-\ganttbar[bar/.append style={fill=gantteco}]{ECO5}{11}{16} \\
-\ganttbar[bar/.append style={fill=ganttinf}]{INF1}{17}{23} \\
+\ganttbar[bar/.append style={fill=ganttact}]{ACT1, ECO4}{11}{13} \\
+\ganttbar[bar/.append style={fill=ganttinf}]{INF1}{14}{18} \\
+\ganttbar[bar/.append style={fill=ganttint}]{INT1 (exportació)}{19}{23} \\
 \ganttbar[bar/.append style={fill=ganttact}]{ACT2}{24}{29} \\
 \ganttbar[bar/.append style={fill=ganttint}]{INT2}{30}{32} \\
 \ganttbar[bar/.append style={fill=ganttacc}]{Validació}{22}{33} \\
@@ -84,7 +84,7 @@ Les fites principals són:
 
 \begin{itemize}
     \item \textbf{17 de desembre de 2026:} lliurament de l'informe de seguiment.
-    \item \textbf{22 de desembre de 2026:} funcionalitats de prioritat alta acabades, inclosos els balanços.
+    \item \textbf{29 de desembre de 2026:} informació econòmica i exportació de documents acabades.
     \item \textbf{8 de gener de 2027:} final del desenvolupament i de la validació amb caps.
     \item \textbf{12 de gener de 2027:} lliurament de la memòria definitiva.
     \item \textbf{19 de gener de 2027:} data prevista per a la lectura del TFG.
@@ -102,13 +102,11 @@ La taula~\ref{tab:seguiment-riscos} recull els riscos que encara poden afectar e
 \rowcolor{encapcalat}
 \textbf{Risc} & \textbf{Impacte} & \textbf{Mesura} \\
 \hline
-Falta de temps per acabar totes les funcionalitats & Alt & Acabar primer els balanços. Si cal, reduir primer la gestió específica dels campaments i després els informes. \\
+Falta de temps per acabar totes les funcionalitats & Alt & Seguir l'ordre de prioritats. Si cal, reduir primer la gestió específica dels campaments i després els informes. \\
 \hline
 Poca disponibilitat dels caps durant les festes de Nadal & Alt & Acordar les sessions aviat i preparar tasques curtes i representatives. \\
 \hline
 Errors que només apareixen en dispositius mòbils & Mitjà & Provar en un telèfon cada funció que depengui del dispositiu. \\
-\hline
-Complexitat dels balanços & Mitjà & Calcular-los sempre a partir dels moviments i comprovar amb proves que no es dupliquen. \\
 \hline
 Informes i exportació encara per concretar & Mitjà & Acordar-ne el contingut mínim i un únic format abans d'implementar-los. \\
 \hline
